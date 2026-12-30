@@ -20,7 +20,7 @@ Web pages that our apps show as premium screens. Each folder is one page. An app
 
 Put it in a new folder, and point a Remote Config condition for testers at it:
 
-    https://raw.githubusercontent.com/Imaginationai-holdings/html-paywalls/main/<folder>/index.html
+    https://raw.githubusercontent.com/aleeeahmed96/html-paywalls/main/<folder>/index.html
 
 ## Rules
 
