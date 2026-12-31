@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="paywall" content="api=1, width=360, height=720, theme=dark, background=#0d2a30">
+<title>Seasonal paywall 111: Christmas</title>
+<!-- Lights, falling snow and an open gift. -->
+<script src="../paywall.js" data-preview='{"plans": ["offer", "weekly"], "query": {"intro": 1, "trial": "0", "plans": 1}}'></script>
+<script src="../shared/strings.js"></script>
+<script src="../shared/kit.js"></script>
+<script src="../shared/season.js"></script>
+<link rel="stylesheet" href="../shared/effects.css">
+<link rel="stylesheet" href="../shared/kit.css">
+<link rel="stylesheet" href="../shared/season.css">
+<style>
+.note { font-size: 11px; }
+.title { font-weight: 900; }
+
+body { background: linear-gradient(#0d2a30, #16303a 45%, #1f5a48) fixed; } .title { background: linear-gradient(#ffedb5, #e9b949); -webkit-background-clip: text; background-clip: text; color: transparent; } .stage { position: relative; flex: 1 1 200px !important; min-height: 140px; display: flex; } .cta { background: repeating-linear-gradient(115deg, rgba(255, 255, 255, .13) 0 16px, transparent 16px 32px), linear-gradient(90deg, var(--accent), var(--accent_end)) !important; }
+</style>
+</head>
+<body>
+<script>
+Kit({
+  close_circle: true,
+  close_position: 'end',
+  dark: { background: '#0d2a30', text: '#ffffff', muted: '#b7c9c6', accent: '#e23a42', accent_end: '#b51f29', on_accent: '#ffffff', check: '#f0b63a', check_ink: '#2a1a00', card: 'rgba(255, 255, 255, .13)', card_line: 'rgba(255, 255, 255, .06)', ray: 'rgba(255, 255, 255, .06)' },
+  top: [
+    { type: 'scene', kind: 'snow', count: 70 },
+    { type: 'lights' },
+    { type: 'space', dp: 14 },
+    { type: 'title', key: 'seasonal_paywall_xmas_title', size: 32, extra: 1 },
+    { type: 'text', key: 'seasonal_paywall_xmas_subtitle', size: 15, margin: '4px 0 0' },
+    { type: 'space', dp: 8 },
+    { type: 'group', cls: 'stage', blocks: [
+      { type: 'rays' },
+      { type: 'gift' }
+    ] },
+    { type: 'space', dp: 14 },
+    { type: 'benefits', icons: 'tick', center: true, gap: 12, size: 14.5, weight: 600, max: 4, features: [
+      { key: 'seasonal_feature_1' },
+      { key: 'seasonal_feature_2' },
+      { key: 'seasonal_feature_3' },
+      { key: 'seasonal_feature_4' }
+    ] },
+    { type: 'space', dp: 16 },
+    { type: 'html', html: '<div class="price-box"><div class="offer" dir="ltr"><s data-if="old" data-k="old"></s><b data-k="now"></b><span data-k="per"></span></div></div>' }
+  ],
+  bottom: [
+    { type: 'cta', arrow: 'none', height: 56, size: 18, radius: 28, gradient: true, lit: true, k: 'unlock_off', motion: 'shimmer', gap: 14, weight: 800 },
+    { type: 'text', k: 'offer_terms', size: 11, color: 'var(--muted)', margin: '8px 8px 0' },
+    { type: 'note', k: 'terms', gap: 2 },
+    { type: 'legal' }
+  ]
+});
+</script>
+</body>
+</html>

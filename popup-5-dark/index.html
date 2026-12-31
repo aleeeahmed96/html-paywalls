@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="paywall" content="api=1, width=360, height=720, style=popup, theme=dark, background=#00000000">
+<title>Discount popup 5: Dark ticket</title>
+<!-- Deep red with a ticket on the corner. -->
+<script src="../paywall.js" data-preview='{"plans": ["offer", "weekly"], "query": {"intro": 1, "trial": "0", "plans": 1}}'></script>
+<script src="../shared/strings.js"></script>
+<script src="../shared/kit.js"></script>
+<link rel="stylesheet" href="../shared/effects.css">
+<link rel="stylesheet" href="../shared/kit.css">
+<link rel="preload" as="image" href="../shared/art/ticket.webp">
+<style>
+@font-face { font-family: Jakarta; font-weight: 400 500; src: url(../shared/jakarta-regular.woff2); }
+@font-face { font-family: Jakarta; font-weight: 600; src: url(../shared/jakarta-semibold.woff2); }
+@font-face { font-family: Jakarta; font-weight: 700 800; src: url(../shared/jakarta-bold.woff2); }
+body, button { font-family: Jakarta, sans-serif; }
+body { background: transparent; text-align: center; }
+.pop .center { display: flex; justify-content: center; align-items: baseline; flex-wrap: wrap; }
+.now { font-weight: 800; white-space: nowrap; }
+.was { text-decoration: line-through; white-space: nowrap; }
+.pop img { width: auto; height: auto; }
+
+.pop { padding: 64px 0 16px; } .art-corner { position: absolute; left: 34px; top: -18px; width: 104px !important; } .head { text-align: start; padding: 0 20px; font-size: 33px; line-height: 1.3; font-weight: 800; text-transform: uppercase; } .was { font-size: 18px; color: var(--muted); margin-top: 14px; } .now { font-size: 28px; padding: 0 14px; } .per { font-size: 13px; margin-top: 4px; font-weight: 600; }
+.chip-line { display: inline-flex; align-items: center; margin: 12px 14px 0; padding: 6px 14px; border-radius: 16px; background: rgba(255, 255, 255, .17); font-size: 12.5px; font-weight: 600; } .chip-line svg { width: 14px; height: 14px; margin-inline-end: 7px; } .terms { font-size: 12px; margin: 10px 20px 0; color: var(--muted); line-height: 1.4; } .pad { padding: 0 19px; } .note { opacity: 1; margin: 14px 16px 0 !important; }
+</style>
+</head>
+<body>
+<script>
+Kit({
+  dark: { background: '#2b0002', text: '#ffffff', muted: '#b8a4a4', accent: '#ffa12b', accent_end: '#ff4538', on_accent: '#ffffff' },
+  close_circle: true,
+  close_circle_color: '#574043',
+  close_color: '#e8a0c8',
+  top: [
+    { type: 'html', html: '<img class="art-corner" src="../shared/art/ticket.webp" alt=""><div class="head" data-if="save"><span data-k="percent"></span><br><span data-k="t:discount"></span>!</div><div class="head" data-k="t:unlock_premium" data-if="!save"></div><div class="was" data-k="old" data-if="old"></div><div class="now" data-k="now" data-lines="1"></div><div class="per" data-k="per"></div><div class="chip-line" data-if="save"><svg viewBox="0 0 24 24"><path d="M3.5,20.5 L9.5,9 L13,11 L8.5,20.5 Z" fill="#FFFFFF"/><path d="M15,5.5c0,-0.83 0.67,-1.5 1.5,-1.5S18,4.67 18,5.5 17.33,7 16.5,7 15,6.33 15,5.5z" fill="#FFFFFF"/><path d="M18.5,10c0,-0.55 0.45,-1 1,-1s1,0.45 1,1 -0.45,1 -1,1 -1,-0.45 -1,-1z" fill="#FFFFFF"/><path d="M16,13.5c0,-0.83 0.67,-1.5 1.5,-1.5s1.5,0.67 1.5,1.5 -0.67,1.5 -1.5,1.5 -1.5,-0.67 -1.5,-1.5z" fill="#FFFFFF"/><path d="M19.5,17c0,-0.55 0.45,-1 1,-1s1,0.45 1,1 -0.45,1 -1,1 -1,-0.45 -1,-1z" fill="#FFFFFF"/></svg><span data-k="t:exit_tag" data-lines="1"></span></div><p class="terms" data-k="offer_terms"></p>' },
+    { type: 'timer', time: '0', look: 'tiles', margin: '12px 0 0' }
+  ],
+  bottom: [
+    { type: 'group', cls: 'pad', blocks: [
+      { type: 'cta', arrow: 'none', height: 52, size: 18, gap: 12, radius: 26, motion: 'pulse', gradient: true },
+      { type: 'note', k: 'recurring' },
+      { type: 'legal' }
+    ] }
+  ],
+  popup: true
+});
+</script>
+</body>
+</html>

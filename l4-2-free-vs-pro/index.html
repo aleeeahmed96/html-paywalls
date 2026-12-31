@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="paywall" content="api=1, width=360, height=720, theme=light, background=#f6f6f6">
+<title>Layout 4, option 2: Free vs Pro</title>
+<!-- A plain table with a tinted PRO column. The first plan is sold; Remote Config `plan_selector` adds a choice. -->
+<script src="../paywall.js"></script>
+<script src="../shared/strings.js"></script>
+<script src="../shared/kit.js"></script>
+<link rel="stylesheet" href="../shared/effects.css">
+<link rel="stylesheet" href="../shared/kit.css">
+<style>
+.foot.sheet { border-radius: 20px 20px 0 0; box-shadow: 0 -4px 16px rgba(0, 0, 0, .05); }
+.table { background: none; border: 0; border-radius: 0; overflow: visible; }
+.table .band { border-radius: 10px 10px 0 0; background: linear-gradient(rgba(43, 181, 166, .32), rgba(43, 181, 166, .04)); }
+.table .r + .r::before { left: 0; right: 0; background: var(--muted); opacity: .45; }
+.table .r:nth-child(3)::before { display: none; }
+.table .a { padding-left: 2px !important; padding-right: 2px !important; }
+.table .head { text-transform: uppercase; }
+.table .head .f { text-transform: none; }
+.table .head .p { color: #fb7046; }
+</style>
+</head>
+<body>
+<script>
+Kit({
+  sheet: true,
+  light: { background: '#f6f6f6', text: '#16161a', muted: '#75757e', accent: '#2bb5a6', surface: '#ffffff', border: '#ffffff', selected: '#5b68f5', badge: '#2bb5a6', sheet: '#ffffff', table: '#ffffff', table_line: '#ffffff', divider: '#f0f0f3', check: '#5b68f5', chip: '#d3efec', row_on: '#ffffff', mark: '#33c27e', cross: '#f96262' },
+  dark: { background: '#111114', text: '#ffffff', muted: '#9a9aa4', accent: '#2bb5a6', surface: '#1c1c21', border: '#1c1c21', selected: '#7a85ff', badge: '#2bb5a6', sheet: '#1c1c21', divider: '#2a2a31', check: '#7a85ff', chip: '#16403c', row_on: '#1c1c21', mark: '#33c27e', cross: '#f96262' },
+  top: [
+    { type: 'space', dp: 52 },
+    { type: 'title', size: 24, margin: '0 20px 24px' },
+    { type: 'table', look: 'tint', checks: 'mark', off: 'cross', row: 36, pro_width: 70, free_width: 64, pro: 'pro' },
+    { type: 'space', dp: 0, weight: 1 },
+    { type: 'plans', kind: 'cards', margin: '26px 0 0' },
+    { type: 'space', dp: 16 }
+  ],
+  bottom: [
+    { type: 'space', dp: 10 },
+    { type: 'price', kind: 'trial_then', size: 12 },
+    { type: 'cta', gap: 8 },
+    { type: 'legal' }
+  ]
+});
+</script>
+</body>
+</html>

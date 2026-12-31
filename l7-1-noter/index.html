@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="paywall" content="api=1, width=360, height=720, theme=light, background=#ffffff">
+<title>Layout 7, option 1: Noter</title>
+<!-- Light, a picture, capital title, plan card and the trial switch. -->
+<script src="../paywall.js"></script>
+<script src="../shared/strings.js"></script>
+<script src="../shared/lottie_light.min.js"></script>
+<script src="../shared/kit.js"></script>
+<link rel="stylesheet" href="../shared/effects.css">
+<link rel="stylesheet" href="../shared/kit.css">
+<style>
+.glow { height: 330px; bottom: auto; background: linear-gradient(var(--glow), transparent); }
+.shield-note { display: flex; justify-content: center; align-items: center; margin-top: 9px; font-size: 12.5px; color: var(--sub); }
+.shield-note .shield { width: 15px; height: 15px; margin: 0 6px; color: #13b86a; }
+</style>
+</head>
+<body>
+<script>
+Kit({
+  light: { background: '#ffffff', glow: '#e6f2ff', text: '#14161c', muted: '#8b909c', accent: '#141754', accent_end: '#141754', title_accent: '#3a5aea', surface: '#f7f9fb', border: '#eef1f5', card_line: '#f7f9fb', toggle: '#ecfdf3', toggle_line: '#55ce95', switch_on: '#13b86a', check: '#13b86a', badge: '#3cc47c', trial_badge: '#3cc47c', selected: '#3a5aea' },
+  dark: { background: '#0c0f16', glow: '#16253c', text: '#ffffff', muted: '#9aa1b0', accent: '#4a67f5', title_accent: '#7f97ff', surface: '#171b25', border: '#262c3a', toggle: '#0f2a1d', toggle_line: '#2c8f5e', switch_on: '#13b86a', check: '#13b86a', badge: '#2fae6c', trial_badge: '#2fae6c' },
+  top: [
+    { type: 'space', dp: 24 },
+    { type: 'hero', weight: 1, max: 250, height: 180 },
+    { type: 'space', dp: 12 },
+    { type: 'title', size: 28, line: 1.15, weight: 800, upper: true },
+    { type: 'space', dp: 16 },
+    { type: 'card', radius: 14, pill: false },
+    { type: 'space', dp: 18 },
+    { type: 'toggle', height: 51, radius: 26 },
+    { type: 'space', dp: 14 },
+    { type: 'due', due_kind: 'year' }
+  ],
+  bottom: [
+    { type: 'cta', height: 65, radius: 33 },
+    { type: 'html', html: '<div class="shield-note" data-if="ready&trial"><svg class="shield" viewBox="0 0 22 22"><path d="M11 2l7 2.700v5.300c0 4.600-2.900 8.300-7 10-4.100-1.700-7-5.400-7-10V4.700z"/><path class="hole-line" d="M7.800 11l2.300 2.300 4.200-4.500"/></svg><span data-k="t:no_payment_cancel"></span></div>' },
+    { type: 'legal' }
+  ]
+});
+</script>
+</body>
+</html>

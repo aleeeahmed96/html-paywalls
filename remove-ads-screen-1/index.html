@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="paywall" content="api=1, width=360, height=720, theme=light, background=#fffaf6">
+<title>Remove ads screen 1: Megaphone</title>
+<!-- A coral megaphone on a light screen. -->
+<script src="../paywall.js" data-preview='{"plans": ["lifetime"], "query": {"once": 1, "plans": 1}}'></script>
+<script src="../shared/strings.js"></script>
+<script src="../shared/kit.js"></script>
+<link rel="stylesheet" href="../shared/effects.css">
+<link rel="stylesheet" href="../shared/kit.css">
+<link rel="preload" as="image" href="../shared/art/mega_remove_ads.webp">
+<style>
+@font-face { font-family: Jakarta; font-weight: 400 500; src: url(../shared/jakarta-regular.woff2); }
+@font-face { font-family: Jakarta; font-weight: 600; src: url(../shared/jakarta-semibold.woff2); }
+@font-face { font-family: Jakarta; font-weight: 700 800; src: url(../shared/jakarta-bold.woff2); }
+body, button { font-family: Jakarta, sans-serif; }
+
+.pop .center { display: flex; justify-content: center; align-items: baseline; flex-wrap: wrap; }
+.now { font-weight: 800; white-space: nowrap; }
+.was { text-decoration: line-through; white-space: nowrap; }
+.pop img { width: auto; height: auto; }
+
+.body { text-align: center; } .hero-box { flex: 1 1 200px !important; min-height: 130px; max-height: 300px; display: flex; justify-content: center; } .art { width: 100%; height: 100%; object-fit: contain; } .hd { font-size: 28px; line-height: 1.3; font-weight: 800; } .hd em { font-style: normal; color: #ff5a4a; } .sub { margin: 8px 0 0; font-size: 15px; color: var(--muted); }
+.offer-card { position: relative; display: flex; align-items: center; padding: 20px 14px 16px; border-radius: 18px; text-align: start; } .offer-card .tick { --check: var(--accent); width: 28px; height: 28px; margin-inline-end: 12px; flex: none; } .offer-card strong { font-size: 17px; } .offer-card p { margin: 4px 0 0; font-size: 13px; line-height: 1.35; color: var(--muted); } .line-p { display: flex; align-items: baseline; } .now { font-size: 26px; font-weight: 800; } .was { margin-inline-start: 8px; color: #f96262; text-decoration: line-through; } .sv { position: absolute; top: -12px; inset-inline-end: 16px; padding: 4px 12px; border-radius: 13px; font-size: 12px; font-weight: 700; }.offer-card { border: 2px solid #ff7a45; background: rgba(255, 122, 69, .08); } .sv { background: #ffe2c2; color: #5a2a00; }
+</style>
+</head>
+<body>
+<script>
+Kit({
+  close_circle: true,
+  close_position: 'end',
+  light: { background: '#fffaf6', text: '#1d1a26', muted: '#6f6b7d', accent: '#ff8a3c', accent_end: '#ff4a4a', on_accent: '#fff' },
+  dark: { background: '#1a1518', text: '#fff', muted: '#b3a9ae', accent: '#ff8a3c', accent_end: '#ff4a4a', on_accent: '#fff' },
+  top: [
+    { type: 'space', dp: 56 },
+    { type: 'html', html: '<div class="hero-box"><img class="art" src="../shared/art/mega_remove_ads.webp" alt=""></div>' },
+    { type: 'space', dp: 16 },
+    { type: 'html', html: '<div class="hd"><span data-k="t:stay_focused"></span><br><em data-k="t:go_ad_free"></em></div><p class="sub" data-k="t:upgrade_clean"></p>' },
+    { type: 'space', dp: 20 },
+    { type: 'html', html: '<div class="offer-card"><span class="sv" data-k="save" data-if="save"></span><svg class="tick" viewBox="0 0 17.5 17.5"><circle cx="8.75" cy="8.75" r="8.75"/><path d="M5.444 8.944L7.68 11.083l4.375-4.472"/></svg><div><strong data-k="ra_title"></strong><div class="line-p"><span class="now" data-k="now"></span><span class="was" data-k="old" data-if="old"></span></div><p data-k="ra_desc"></p></div></div>' }
+  ],
+  bottom: [
+    { type: 'cta', arrow: 'none', height: 58, size: 18, gap: 12, radius: 29, motion: 'pulse', gradient: true, k: 't:go_ads_free' },
+    { type: 'note', k: 'terms' },
+    { type: 'legal' }
+  ]
+});
+</script>
+</body>
+</html>

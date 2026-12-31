@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="paywall" content="api=1, width=360, height=720, theme=dark, background=#0e0e17">
+<title>Layout 9: Compare</title>
+<!-- Composed: the gold table with small pill rows. -->
+<script src="../paywall.js"></script>
+<script src="../shared/strings.js"></script>
+<script src="../shared/kit.js"></script>
+<link rel="stylesheet" href="../shared/effects.css">
+<link rel="stylesheet" href="../shared/kit.css">
+<style>
+.title { color: var(--title_mid); }
+.glow { background: radial-gradient(260px 220px at 50% 60px, #2a3a66, transparent); } html:not(.pw-dark) .glow { background: none; }
+.table .f .tick circle { fill: none; } .table .f .tick path { stroke: var(--text); }
+</style>
+</head>
+<body>
+<script>
+Kit({
+  dark: { background: '#0e0e17', text: '#ffffff', muted: '#83848f', accent: '#0a6cff', surface: '#262730', border: '#4a4c58', sheet: '#0f0e19', title_start: '#f7e9a5', title_mid: '#f2b970', title_end: '#ea8a36', selected: '#438bfd', row: '#262730', row_line: '#4a4c58', row_on: '#262f42', row_on_line: '#2f7bff', table: '#16171f', table_line: '#16171f', divider: 'transparent', pro: '#e2993b', pro_fill: '#26221f', pro_line: '#e9d2b8', check: '#fbcb35', check_ink: '#3a2a05', glow: '#22355a', corner: '#e40d33' },
+  light: { background: '#ffffff', text: '#14151c', muted: '#747681', accent: '#0266ff', surface: '#f3f4f8', border: '#dcdfe8', title_start: '#c98a2b', title_mid: '#d9772a', title_end: '#c65a1a', selected: '#0266ff', table: '#f6f7fa', table_line: '#eceef3', divider: 'transparent', pro: '#b96f16', pro_fill: '#fff6e6', pro_line: '#e5b566', check: '#f2b01e', glow: '#dfe9ff', corner: '#e40d33' },
+  top: [
+    { type: 'title', key: 'app_pro', size: 23, margin: '14px 40px 18px', lines: 1 },
+    { type: 'table', look: 'framed', pro_first: true, crown: true, off: 'cross', head: 'whats_included', pro: 'pro', free: 'basic', row: 44, pro_width: 72, free_width: 72 },
+    { type: 'space', dp: 16, weight: 1 },
+    { type: 'heading', rules: true, size: 18 },
+    { type: 'price', kind: 'trial_then', size: 11.5, margin: '8px 16px 0' },
+    { type: 'space', dp: 20 },
+    { type: 'plans', kind: 'compact', row: 50, gap: 15, max: 3 },
+    { type: 'space', dp: 6 }
+  ],
+  bottom: [
+    { type: 'cta', height: 58, radius: 29, motion: 'none' },
+    { type: 'legal' },
+    { type: 'space', dp: 10 }
+  ]
+});
+</script>
+</body>
+</html>

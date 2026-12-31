@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="paywall" content="api=1, width=360, height=720, style=popup, theme=light, background=#00000000">
+<title>Discount popup 9: Document</title>
+<!-- A document over a pink card. -->
+<script src="../paywall.js" data-preview='{"plans": ["offer", "weekly"], "query": {"intro": 1, "trial": "0", "plans": 1}}'></script>
+<script src="../shared/strings.js"></script>
+<script src="../shared/kit.js"></script>
+<link rel="stylesheet" href="../shared/effects.css">
+<link rel="stylesheet" href="../shared/kit.css">
+<link rel="preload" as="image" href="../shared/art/doc_tools.webp">
+<style>
+@font-face { font-family: Jakarta; font-weight: 400 500; src: url(../shared/jakarta-regular.woff2); }
+@font-face { font-family: Jakarta; font-weight: 600; src: url(../shared/jakarta-semibold.woff2); }
+@font-face { font-family: Jakarta; font-weight: 700 800; src: url(../shared/jakarta-bold.woff2); }
+body, button { font-family: Jakarta, sans-serif; }
+body { background: transparent; text-align: center; }
+.pop .center { display: flex; justify-content: center; align-items: baseline; flex-wrap: wrap; }
+.now { font-weight: 800; white-space: nowrap; }
+.was { text-decoration: line-through; white-space: nowrap; }
+.pop img { width: auto; height: auto; }
+
+.pop { width: 312px; margin-top: 90px; padding: 48px 0 18px; background: linear-gradient(#fdd9da, #f3eff0); } .pw-dark .pop { background: linear-gradient(#5b2226, #2a1517); } .art { position: absolute; left: 50%; top: -106px; width: 150px !important; margin-left: -75px; } .head { font-size: 34px; font-weight: 800; padding: 0 12px; } .head.two { font-size: 24px; } .small { font-size: 14px; color: var(--muted); margin-top: 6px; } .lead { font-size: 13.5px; color: #e8203a; margin-top: 20px; } .price { margin-top: 12px; } .was { margin-inline-end: 8px; font-size: 15px; } .now { font-size: 18px; } .per { font-size: 15px; } .terms { font-size: 12px; margin: 10px 22px 0; line-height: 1.4; } .pad { padding: 0 24px; } .note { opacity: 1; font-size: 11.5px; }
+</style>
+</head>
+<body>
+<script>
+Kit({
+  light: { accent: '#e8203a', on_accent: '#ffffff', background: '#fbe9ea', text: '#16161a', muted: '#75757e', old: '#f05a5a' },
+  dark: { accent: '#e8203a', on_accent: '#ffffff', background: '#2a1517', text: '#ffffff', muted: '#a2a2aa', old: '#ff7b7b' },
+  close_circle: true,
+  close_circle_color: '#9d989f',
+  close_color: '#222',
+  close_top: '-46px',
+  close_side: '0px',
+  top: [
+    { type: 'html', html: '<img class="art" src="../shared/art/doc_tools.webp" alt=""><div class="head" data-k="off" data-if="save" data-lines="1"></div><div class="head two" data-k="t:unlock_premium" data-if="!save"></div><div class="small" data-k="t:biggest_deal"></div>' },
+    { type: 'timer', time: '0', look: 'tiles', margin: '12px 0 0' },
+    { type: 'html', html: '<div class="lead" data-if="save">🎉 <span data-k="t:exit_tag"></span></div><div class="center price"><span class="was" data-k="old" data-if="old"></span><span class="now" data-k="now"></span><span class="per" data-k="slash"></span></div><p class="terms" data-k="offer_terms"></p>' }
+  ],
+  bottom: [
+    { type: 'group', cls: 'pad', blocks: [
+      { type: 'cta', arrow: 'none', height: 48, size: 17, gap: 12, radius: 24, motion: 'pulse' },
+      { type: 'note', k: 'recurring' },
+      { type: 'legal' }
+    ] }
+  ],
+  popup: true
+});
+</script>
+</body>
+</html>

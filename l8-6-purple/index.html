@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="paywall" content="api=1, width=360, height=720, theme=dark, background=#020206">
+<title>Layout 8, option 6: Purple</title>
+<!-- Slides, two cards and a "Not sure? Try for free" switch. Opens on the plan without a trial. -->
+<script src="../paywall.js"></script>
+<script src="../shared/strings.js"></script>
+<script src="../shared/lottie_light.min.js"></script>
+<script src="../shared/kit.js"></script>
+<link rel="stylesheet" href="../shared/effects.css">
+<link rel="stylesheet" href="../shared/kit.css">
+<style>
+.glow { height: 360px; bottom: auto; background: radial-gradient(ellipse at 20% 0, rgba(123, 47, 247, .38), transparent 60%), radial-gradient(ellipse at 90% 0, rgba(59, 91, 255, .32), transparent 60%); }
+.purple .tag { border-radius: 5px; transform: rotate(-6deg); background: linear-gradient(90deg, #ff8a6a, #f46b97, #fb1da6); }
+.toggle { font-size: 14.5px; }
+</style>
+</head>
+<body>
+<script>
+Kit({
+  dark: { background: '#020206', text: '#ffffff', muted: '#8a8895', accent: '#c812fd', accent_mid: '#8a28f7', accent_end: '#3d3af0', on_accent: '#ffffff', surface: '#15131f', border: '#2a2836', row_line: '#15131f', toggle: '#0b0a12', toggle_line: '#38375a', selected: '#9a47b0', row_on: '#1d0620', row_on_grad: 'linear-gradient(90deg, #33103a, #1d0620, #120414)', price_on: '#e9978a', badge: '#fb1da6', badge_text: '#ffffff', dot_on: '#ffffff' },
+  light: { background: '#ffffff', text: '#15131f', muted: '#74717f', accent: '#c812fd', accent_mid: '#8a28f7', accent_end: '#3d3af0', on_accent: '#ffffff', surface: '#f6f3fa', border: '#e6e0ee', selected: '#9a47b0', row_on: '#fbeefe', toggle: '#faf8fc', toggle_line: '#ddd5ea', price_on: '#a02fc0', badge: '#fb1da6', badge_text: '#ffffff', dot_on: '#9a47b0' },
+  top: [
+    { type: 'space', dp: 24 },
+    { type: 'slider', weight: 1, height: 230, titles: true, title_size: 24, title_weight: 700, dots_last: true },
+    { type: 'price', kind: 'trial_then', size: 12.5, margin: '10px 0 0' },
+    { type: 'space', dp: 26 },
+    { type: 'plans', kind: 'purple', max: 2, with_toggle: { type: 'toggle', label: 'not_sure', height: 48, radius: 10, margin: '12px 0 0', lone: false } },
+    { type: 'space', dp: 2 }
+  ],
+  bottom: [
+    { type: 'cta', gradient: true },
+    { type: 'legal' }
+  ],
+  start: function () { var paid = Paywall.plans.filter(function (p) { return p.available && !p.trialDays; })[0]; if (paid && !Paywall.vars.keep_default) Paywall.select(paid.id); }
+});
+</script>
+</body>
+</html>

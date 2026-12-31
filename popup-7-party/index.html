@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="paywall" content="api=1, width=360, height=720, style=popup, theme=dark, background=#00000000">
+<title>Discount popup 7: Party</title>
+<!-- A purple card with a party face and a white button. -->
+<script src="../paywall.js" data-preview='{"plans": ["offer", "weekly"], "query": {"intro": 1, "trial": "0", "plans": 1}}'></script>
+<script src="../shared/strings.js"></script>
+<script src="../shared/kit.js"></script>
+<link rel="stylesheet" href="../shared/effects.css">
+<link rel="stylesheet" href="../shared/kit.css">
+<link rel="preload" as="image" href="../shared/art/party.webp">
+<style>
+@font-face { font-family: Jakarta; font-weight: 400 500; src: url(../shared/jakarta-regular.woff2); }
+@font-face { font-family: Jakarta; font-weight: 600; src: url(../shared/jakarta-semibold.woff2); }
+@font-face { font-family: Jakarta; font-weight: 700 800; src: url(../shared/jakarta-bold.woff2); }
+body, button { font-family: Jakarta, sans-serif; }
+body { background: transparent; text-align: center; }
+.pop .center { display: flex; justify-content: center; align-items: baseline; flex-wrap: wrap; }
+.now { font-weight: 800; white-space: nowrap; }
+.was { text-decoration: line-through; white-space: nowrap; }
+.pop img { width: auto; height: auto; }
+
+.pop { width: 326px; padding: 68px 0 18px; background: linear-gradient(100deg, #490a8c, #6d2a73); } .art-corner { position: absolute; left: 46px; top: -54px; width: 108px !important; } .head { text-align: start; padding: 0 16px; font-size: 26px; line-height: 1.35; font-weight: 600; } .was { font-size: 16px; color: var(--muted); margin-top: 14px; } .now { font-size: 20px; margin-top: 10px; } .per { font-size: 15px; } .terms { font-size: 11.5px; margin: 14px 12px 0; color: #ddd0ee; line-height: 1.4; } .pad { padding: 0 26px; } .note { opacity: .95; margin: 14px 0 0 !important; font-size: 11.5px; }
+</style>
+</head>
+<body>
+<script>
+Kit({
+  dark: { background: '#4c0d8a', text: '#ffffff', muted: '#cdb6e6', accent: '#ffffff', on_accent: '#1b0b30' },
+  close_color: '#fff',
+  close_circle: true,
+  close_circle_color: '#32075f',
+  top: [
+    { type: 'html', html: '<img class="art-corner" src="../shared/art/party.webp" alt=""><div class="head" data-if="save"><span data-k="percent"></span><br><span data-k="t:special_discount"></span></div><div class="head" data-k="t:unlock_premium" data-if="!save"></div><div class="was" data-k="old" data-if="old"></div><div class="center"><span class="now" data-k="now"></span><span class="per" data-k="slash"></span></div><p class="terms" data-k="offer_terms"></p>' },
+    { type: 'timer', time: '0', look: 'tiles', margin: '12px 0 0' }
+  ],
+  bottom: [
+    { type: 'group', cls: 'pad', blocks: [
+      { type: 'cta', arrow: 'none', height: 46, size: 17, gap: 12, radius: 23, motion: 'pulse', k: 't:grab_yours' },
+      { type: 'note', k: 'recurring' },
+      { type: 'legal' }
+    ] }
+  ],
+  popup: true
+});
+</script>
+</body>
+</html>

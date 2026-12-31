@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="paywall" content="api=1, width=360, height=720, theme=light, background=#f7f7f7">
+<title>Discount screen 1: Big percent</title>
+<!-- Soft purple with huge gradient figures. vars.timer adds a clock. -->
+<script src="../paywall.js" data-preview='{"plans": ["offer", "weekly"], "query": {"intro": 1, "trial": "0", "plans": 1}}'></script>
+<script src="../shared/strings.js"></script>
+<script src="../shared/kit.js"></script>
+<link rel="stylesheet" href="../shared/effects.css">
+<link rel="stylesheet" href="../shared/kit.css">
+<link rel="preload" as="image" href="../shared/art/crown_red.webp">
+<link rel="preload" as="image" href="../shared/art/full_1.webp">
+<style>
+@font-face { font-family: Jakarta; font-weight: 400 500; src: url(../shared/jakarta-regular.woff2); }
+@font-face { font-family: Jakarta; font-weight: 600; src: url(../shared/jakarta-semibold.woff2); }
+@font-face { font-family: Jakarta; font-weight: 700 800; src: url(../shared/jakarta-bold.woff2); }
+body, button { font-family: Jakarta, sans-serif; }
+
+.pop .center { display: flex; justify-content: center; align-items: baseline; flex-wrap: wrap; }
+.now { font-weight: 800; white-space: nowrap; }
+.was { text-decoration: line-through; white-space: nowrap; }
+.pop img { width: auto; height: auto; }
+
+body { background: var(--background); } .body > *, .foot > * { position: relative; } .html { width: 100%; } .hero-box { flex: 1 1 200px; min-height: 130px; display: flex; flex-direction: column; justify-content: center; align-items: center; }
+.price { flex-wrap: nowrap; } .now { font-size: 24px; } .per { font-size: 14px; margin-inline-start: 4px; } .was { color: var(--old); font-size: 14px; margin-top: 4px; } .terms { font-size: 12px; line-height: 1.4; color: var(--muted); margin: 6px 4px 0; } .center { display: flex; justify-content: center; align-items: baseline; } .body { text-align: center; }
+.pw-dark .back { opacity: .13; }
+
+.giant { font-size: 104px; line-height: 1; font-weight: 800; letter-spacing: -.04em; background: linear-gradient(90deg, #a45cf5, #e8663a 85%); -webkit-background-clip: text; background-clip: text; color: transparent; padding: 0 8px; } .offw { font-size: 28px; font-weight: 700; margin-top: 6px; } .crown-art { width: 170px !important; }
+.frame { padding: 14px 10px; border-radius: 14px; border: 2px solid transparent; background: linear-gradient(var(--background), var(--background)) padding-box, linear-gradient(90deg, #73d09a, #7ab8f0) border-box; } .was { color: var(--muted); }
+</style>
+</head>
+<body>
+<script>
+Kit({
+  light: { accent: '#ee1515', on_accent: '#ffffff', background: '#f7f7f7', text: '#16161a', muted: '#75757e', old: '#f05a5a' },
+  dark: { accent: '#ee1515', on_accent: '#ffffff', background: '#141417', text: '#ffffff', muted: '#a2a2aa', old: '#ff7b7b' },
+  close_circle: true,
+  close_position: 'end',
+  top: [
+    { type: 'space', dp: 66 },
+    { type: 'title', key: 'special_discount', size: 27 },
+    { type: 'html', html: '<div class="hero-box"><b class="giant" data-k="number" data-if="save"></b><span class="offw" data-k="t:off_pct" data-if="save"></span><div data-if="!save"><img class="crown-art" src="../shared/art/crown_red.webp" alt=""></div></div>' },
+    { type: 'timer', time: '0', look: 'tiles', margin: '0 0 18px' },
+    { type: 'html', html: '<div class="frame"><div class="center price"><span class="now" data-k="now"></span><span class="per" data-k="slash"></span></div><div class="was" data-k="old" data-if="old"></div><p class="terms" data-k="offer_terms"></p></div><p class="terms" data-k="recurring"></p>' }
+  ],
+  bottom: [
+    { type: 'cta', arrow: 'none', height: 54, size: 18, gap: 12, radius: 27, motion: 'pulse' },
+    { type: 'legal' }
+  ],
+  texts: { en: { off_pct: '% Off' } },
+  background_image: '../shared/art/full_1.webp',
+  background_scrim: 0
+});
+</script>
+</body>
+</html>

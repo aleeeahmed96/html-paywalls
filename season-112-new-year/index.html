@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="paywall" content="api=1, width=360, height=720, theme=dark, background=#0a0626">
+<title>Seasonal paywall 112: New Year</title>
+<!-- A night sky, fireworks and the year in gold. -->
+<script src="../paywall.js" data-preview='{"plans": ["offer", "weekly"], "query": {"intro": 1, "trial": "0", "plans": 1}}'></script>
+<script src="../shared/strings.js"></script>
+<script src="../shared/kit.js"></script>
+<script src="../shared/season.js"></script>
+<link rel="stylesheet" href="../shared/effects.css">
+<link rel="stylesheet" href="../shared/kit.css">
+<link rel="stylesheet" href="../shared/season.css">
+<style>
+.note { font-size: 11px; }
+.title { font-weight: 900; }
+
+body { background: linear-gradient(#050316, #1b0f4a 75%, #2c1258) fixed; } .year { text-align: center; font-size: 84px; line-height: 1.05; font-weight: 900; letter-spacing: -.02em; } .dash { margin: 12px 4px; border-top: 1.5px dashed rgba(255, 255, 255, .35); } .glowing { border-color: #b18af7; box-shadow: 0 0 24px rgba(140, 90, 255, .35); }
+</style>
+</head>
+<body>
+<script>
+Kit({
+  close_circle: true,
+  close_position: 'end',
+  dark: { background: '#0a0626', text: '#ffffff', muted: '#b9b2d6', check: '#f0c14f', check_ink: '#221600', card: 'rgba(255, 255, 255, .08)', card_line: '#8a6be0', accent: '#ffedb5', accent_mid: '#e9b949', accent_end: '#a8741a', on_accent: '#1d1503' },
+  top: [
+    { type: 'scene', kind: 'stars', count: 70 },
+    { type: 'scene', kind: 'fireworks', count: 6, colors: '#f9de84 #ff7ad1 #7ad7ff #ffffff' },
+    { type: 'space', dp: 50 },
+    { type: 'text', key: 'seasonal_paywall_ny_title', size: 18, weight: 700 },
+    { type: 'html', html: '<div class="year gold-text" data-k="year"></div>' },
+    { type: 'text', key: 'seasonal_paywall_ny_subtitle', size: 14.5, margin: '2px 0 0' },
+    { type: 'space', dp: 60, weight: 1 },
+    { type: 'group', cls: 'price-box glowing', blocks: [
+      { type: 'percent', look: 'gold', size: 52 },
+      { type: 'html', html: '<div class="dash"></div><div class="offer" dir="ltr"><s data-if="old" data-k="old"></s><b data-k="now"></b><span data-k="per"></span></div>' }
+    ] },
+    { type: 'space', dp: 20 },
+    { type: 'benefits', icons: 'tick', center: false, gap: 12, size: 14.5, weight: 600, max: 3, features: [
+      { key: 'seasonal_feature_1' },
+      { key: 'seasonal_feature_3' },
+      { key: 'seasonal_feature_4' }
+    ] },
+    { type: 'space', dp: 6 }
+  ],
+  bottom: [
+    { type: 'cta', arrow: 'none', height: 56, size: 18, radius: 28, gradient: true, lit: true, k: 'unlock_off', motion: 'shimmer', gap: 14, weight: 800 },
+    { type: 'text', k: 'offer_terms', size: 11, color: 'var(--muted)', margin: '8px 8px 0' },
+    { type: 'note', k: 'terms', gap: 2 },
+    { type: 'legal' }
+  ]
+});
+</script>
+</body>
+</html>

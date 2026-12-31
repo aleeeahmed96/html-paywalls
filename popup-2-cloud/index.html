@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="paywall" content="api=1, width=360, height=720, style=popup, theme=light, background=#00000000">
+<title>Discount popup 2: Cloud</title>
+<!-- Yellow with a cloud and a plan card. -->
+<script src="../paywall.js" data-preview='{"plans": ["offer", "weekly"], "query": {"intro": 1, "trial": "0", "plans": 1}}'></script>
+<script src="../shared/strings.js"></script>
+<script src="../shared/kit.js"></script>
+<link rel="stylesheet" href="../shared/effects.css">
+<link rel="stylesheet" href="../shared/kit.css">
+<link rel="preload" as="image" href="../shared/art/badge_percent.webp">
+<link rel="preload" as="image" href="../shared/art/crown_coins.webp">
+<style>
+@font-face { font-family: Jakarta; font-weight: 400 500; src: url(../shared/jakarta-regular.woff2); }
+@font-face { font-family: Jakarta; font-weight: 600; src: url(../shared/jakarta-semibold.woff2); }
+@font-face { font-family: Jakarta; font-weight: 700 800; src: url(../shared/jakarta-bold.woff2); }
+body, button { font-family: Jakarta, sans-serif; }
+body { background: transparent; text-align: center; }
+.pop .center { display: flex; justify-content: center; align-items: baseline; flex-wrap: wrap; }
+.now { font-weight: 800; white-space: nowrap; }
+.was { text-decoration: line-through; white-space: nowrap; }
+.pop img { width: auto; height: auto; }
+
+.pop { overflow: hidden; padding-bottom: 14px; width: 326px; }
+.sky { position: relative; overflow: hidden; height: 200px; background: #ffcd1f; } .cloud { position: absolute; left: 0; bottom: -1px; width: 100%; height: 66px; } .cloud path { fill: var(--background); }
+.pct { position: absolute; top: 36px; left: 50%; transform: translateX(-54%); display: flex; align-items: center; color: #fff; } .pct b { font-size: 80px; line-height: 1; font-weight: 800; transform: rotate(-16deg); letter-spacing: -.05em; } .pct img { height: 50px; margin-top: -14px; }
+.coins { height: 130px !important; margin: 22px auto 0; }
+.small { font-size: 14px; color: var(--muted); margin-top: 4px; } .big { font-size: 17px; font-weight: 700; margin-top: 3px; padding: 0 16px; }
+.deal { margin: 12px 18px 0; padding: 12px 14px; border-radius: 14px; border-bottom: 5px solid #7b95ff; background: var(--background); box-shadow: 0 2px 14px rgba(0, 0, 0, .16); text-align: start; }
+.pw-dark .deal { background: #26262c; } .row { display: flex; justify-content: space-between; align-items: center; } .tick { --check: #22b45b; }
+.price { justify-content: flex-start; margin-top: 8px; } .now { font-size: 20px; } .per { margin: 0 8px 0 3px; font-size: 13px; } .was { color: var(--old); font-size: 13px; }
+.terms { font-size: 11.5px; color: var(--muted); margin: 6px 0 4px; line-height: 1.4; } .deal small { font-size: 11.5px; color: var(--muted); opacity: .8; } .pad { padding: 0 14px; }
+</style>
+</head>
+<body>
+<script>
+Kit({
+  light: { accent: '#ee1515', on_accent: '#ffffff', background: '#ffffff', text: '#16161a', muted: '#75757e', old: '#f05a5a' },
+  dark: { accent: '#ee1515', on_accent: '#ffffff', background: '#1b1b1f', text: '#ffffff', muted: '#a2a2aa', old: '#ff7b7b' },
+  close_circle: true,
+  close_circle_color: '#5a4a14',
+  close_color: '#fff',
+  top: [
+    { type: 'html', html: '<div class="sky"><div class="pct" data-if="save"><b data-k="percent"></b><img class="" src="../shared/art/badge_percent.webp" alt=""></div><div data-if="!save"><img class="coins" src="../shared/art/crown_coins.webp" alt=""></div><svg class="cloud" preserveAspectRatio="none" viewBox="0 0 320 117"><path d="M207.45,0C230.85,0 250.31,16.09 254.33,37.31C257.73,35.11 261.83,33.83 266.24,33.83C274.42,33.83 281.51,38.23 285.08,44.68C290.26,38.09 298.51,33.83 307.8,33.83C312.17,33.83 316.3,34.78 320,36.46V117H0V35.12C6.82,28.37 16.4,24.17 27.01,24.17C29.91,24.17 32.74,24.48 35.45,25.08C41.77,18.45 50.88,14.3 61,14.3C74.62,14.3 86.4,21.83 92.03,32.76C96.95,25.73 105.34,21.09 114.86,21.09C122.63,21.09 129.64,24.18 134.63,29.13C135.58,29.04 136.53,29 137.5,29C139.35,29 141.16,29.16 142.93,29.46C147.08,23.26 154.35,19.15 162.63,19.15C164.52,19.15 166.36,19.37 168.13,19.77C176.71,7.83 191.12,0 207.45,0Z" fill="#F7F7F7"/></svg></div><div class="small" data-k="t:offering_a" data-if="save"></div><div class="big" data-k="t:special_discount" data-if="save"></div><div class="big" data-k="t:unlock_premium" data-if="!save"></div><div class="deal"><div class="row"><strong data-k="name"></strong><svg class="tick" viewBox="0 0 17.5 17.5"><circle cx="8.75" cy="8.75" r="8.75"/><path d="M5.444 8.944L7.68 11.083l4.375-4.472"/></svg></div><div class="center price"><span class="now" data-k="now"></span><span class="per" data-k="per"></span><span class="was" data-k="old" data-if="old"></span></div><p class="terms" data-k="offer_terms"></p><small data-k="recurring"></small></div>' }
+  ],
+  bottom: [
+    { type: 'timer', time: '0', look: 'tiles', margin: '12px 0 0' },
+    { type: 'group', cls: 'pad', blocks: [
+      { type: 'cta', arrow: 'none', height: 52, size: 18, gap: 12, radius: 26, motion: 'pulse' },
+      { type: 'legal' }
+    ] }
+  ],
+  popup: true
+});
+</script>
+</body>
+</html>

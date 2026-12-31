@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="paywall" content="api=1, width=360, height=720, theme=dark, background=#0e0e19">
+<title>Layout 8, option 3: Social</title>
+<!-- Numbers and one review, both from Remote Config, then two cards with a flame. -->
+<script src="../paywall.js" data-preview='{"data": {"downloads": "10M+", "rating": "4.8", "reviews_count": "590K", "reviews": [{"name": "Michael J.", "title": "No ads bothering", "text": "The interface is super clean and keeps me focused.", "rating": 5}]}}'></script>
+<script src="../shared/strings.js"></script>
+<script src="../shared/kit.js"></script>
+<link rel="stylesheet" href="../shared/effects.css">
+<link rel="stylesheet" href="../shared/kit.css">
+</head>
+<body>
+<script>
+Kit({
+  sheet: true,
+  dark: { background: '#0e0e19', text: '#ffffff', muted: '#7d7e8a', accent: '#0266ff', surface: '#0c0d18', border: '#3b3c45', sheet: '#080911', sheet_line: '#23242e', title_start: '#43e3f2', title_mid: '#59a9f6', title_end: '#6d63fc', selected: '#2c65c8', row: '#0c0d18', row_on: '#061c42', check: '#ffffff', check_ink: '#0e0e19', review: '#12131a' },
+  light: { background: '#ffffff', text: '#14151c', muted: '#747681', accent: '#0266ff', surface: '#ffffff', border: '#d8dbe5', sheet: '#f7f8fc', sheet_line: '#e6e8f0', title_start: '#0aa5c4', title_mid: '#3b82f6', title_end: '#6d63fc', selected: '#2c65c8', row_on: '#e8f0ff', check: '#14151c', review: '#f7f8fc', proof_star: '#f5b301' },
+  top: [
+    { type: 'space', dp: 38 },
+    { type: 'title', size: 26, gradient: true, lines: 1 },
+    { type: 'proof', margin: '16px 0 0' },
+    { type: 'space', dp: 20, weight: 1 },
+    { type: 'benefits', icons: 'tick', center: true, gap: 20, size: 16 },
+    { type: 'space', dp: 20, weight: 1 },
+    { type: 'review' },
+    { type: 'space', dp: 20, weight: 1 }
+  ],
+  bottom: [
+    { type: 'space', dp: 18 },
+    { type: 'plans', kind: 'social' },
+    { type: 'price', kind: 'first_free', size: 12, margin: '14px 12px 0' },
+    { type: 'cta' },
+    { type: 'legal' },
+    { type: 'space', dp: 6 }
+  ]
+});
+</script>
+</body>
+</html>

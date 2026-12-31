@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="paywall" content="api=1, width=360, height=720, theme=dark, background=#761516">
+<title>Layout 8, option 4: Red</title>
+<!-- A deep red with slides and a short checklist. -->
+<script src="../paywall.js"></script>
+<script src="../shared/strings.js"></script>
+<script src="../shared/lottie_light.min.js"></script>
+<script src="../shared/kit.js"></script>
+<link rel="stylesheet" href="../shared/effects.css">
+<link rel="stylesheet" href="../shared/kit.css">
+<style>
+@font-face { font-family: Jakarta; font-weight: 400; src: url(../shared/jakarta-regular.woff2); }
+@font-face { font-family: Jakarta; font-weight: 600; src: url(../shared/jakarta-semibold.woff2); }
+@font-face { font-family: Jakarta; font-weight: 700 800; src: url(../shared/jakarta-bold.woff2); }
+body, button { font-family: Jakarta, sans-serif; }
+body { background: linear-gradient(#761516, #370809 88%) fixed; }
+.main .title .pill, .title .pill { background: #f8c42d; color: #6f1314; border-radius: 6px; }
+.bleed::after { display: none; }
+</style>
+</head>
+<body>
+<script>
+Kit({
+  dark: { background: '#761516', text: '#f6f3f3', muted: '#b98f8f', accent: '#f43342', accent_end: '#df2831', on_accent: '#ffffff', surface: '#8a2324', border: '#a04243', selected: '#ffffff', badge: '#f8c42d', badge_text: '#6f1314', mark: '#4cc764', dot: '#ffffff', dot_on: '#ffffff' },
+  top: [
+    { type: 'title', key: 'app_pro', pill: true, size: 20, margin: '12px 44px 0', lines: 1 },
+    { type: 'slider', weight: 1, height: 240 },
+    { type: 'space', dp: 20 },
+    { type: 'title', size: 23, weight: 600 },
+    { type: 'benefits', icons: 'mark', center: true, gap: 20, size: 16, margin: '22px 0 0' },
+    { type: 'plans', kind: 'list', margin: '22px 0 0', when: 'plans' },
+    { type: 'space', dp: 10 }
+  ],
+  bottom: [
+    { type: 'cta', gradient: true, glow: true },
+    { type: 'price', kind: 'renew_trial', terms: false, size: 12, margin: '8px 14px 0' },
+    { type: 'legal' }
+  ]
+});
+</script>
+</body>
+</html>

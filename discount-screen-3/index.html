@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="paywall" content="api=1, width=360, height=720, theme=light, background=#f9f7f1">
+<title>Discount screen 3: Bow and clock</title>
+<!-- A bow, a clock and a ticket on cream stripes. -->
+<script src="../paywall.js" data-preview='{"plans": ["offer", "weekly"], "query": {"intro": 1, "trial": "0", "plans": 1}}'></script>
+<script src="../shared/strings.js"></script>
+<script src="../shared/kit.js"></script>
+<link rel="stylesheet" href="../shared/effects.css">
+<link rel="stylesheet" href="../shared/kit.css">
+<link rel="preload" as="image" href="../shared/art/bow.webp">
+<link rel="preload" as="image" href="../shared/art/full_3.webp">
+<style>
+@font-face { font-family: Jakarta; font-weight: 400 500; src: url(../shared/jakarta-regular.woff2); }
+@font-face { font-family: Jakarta; font-weight: 600; src: url(../shared/jakarta-semibold.woff2); }
+@font-face { font-family: Jakarta; font-weight: 700 800; src: url(../shared/jakarta-bold.woff2); }
+body, button { font-family: Jakarta, sans-serif; }
+
+.pop .center { display: flex; justify-content: center; align-items: baseline; flex-wrap: wrap; }
+.now { font-weight: 800; white-space: nowrap; }
+.was { text-decoration: line-through; white-space: nowrap; }
+.pop img { width: auto; height: auto; }
+
+body { background: var(--background); } .body > *, .foot > * { position: relative; } .html { width: 100%; } .hero-box { flex: 1 1 200px; min-height: 130px; display: flex; flex-direction: column; justify-content: center; align-items: center; }
+.price { flex-wrap: nowrap; } .now { font-size: 24px; } .per { font-size: 14px; margin-inline-start: 4px; } .was { color: var(--old); font-size: 14px; margin-top: 4px; } .terms { font-size: 12px; line-height: 1.4; color: var(--muted); margin: 6px 4px 0; } .center { display: flex; justify-content: center; align-items: baseline; } .body { text-align: center; }
+.pw-dark .back { opacity: .13; }
+
+.bow-art { width: 210px !important; } .huge { font-size: 46px; font-weight: 800; line-height: 1.2; } .huge.two { font-size: 28px; } .sub { font-size: 15px; color: var(--muted); margin-top: 8px; } .lead { font-size: 15px; color: var(--old); margin: 20px 0 0; font-weight: 600; }
+.timer .box { width: 66px; padding: 10px 0; border: 1.5px solid #ffcd1f; border-radius: 14px; } .timer .dd { font-size: 22px; font-weight: 700; } .timer .colon { margin: 18px 7px 0; }
+.ticket { position: relative; display: flex; align-items: center; height: 112px; margin: 16px 0 0; } .paper { position: absolute; width: 100%; height: 100%; } .l { position: relative; width: 36%; padding: 0 8px 0 14px; color: #16161a; } .l strong { display: block; font-size: 20px; line-height: 1.25; } .r { position: relative; flex: 1; min-width: 0; } .plan-name { color: #e08a1c; font-weight: 600; font-size: 15px; } .now { font-size: 19px; }
+</style>
+</head>
+<body>
+<script>
+Kit({
+  light: { accent: '#ee1515', on_accent: '#ffffff', background: '#f9f7f1', text: '#16161a', muted: '#75757e', old: '#f05a5a' },
+  dark: { accent: '#ee1515', on_accent: '#ffffff', background: '#17150f', text: '#ffffff', muted: '#a2a2aa', old: '#ff7b7b' },
+  close_circle: true,
+  close_position: 'end',
+  top: [
+    { type: 'space', dp: 30 },
+    { type: 'html', html: '<div class="hero-box small-box"><img class="bow-art" src="../shared/art/bow.webp" alt=""><div class="huge" data-k="off" data-if="save" data-lines="1"></div><div class="huge two" data-k="t:unlock_premium" data-if="!save"></div><div class="sub" data-k="t:biggest_deal"></div></div>' },
+    { type: 'timer', time: '24:00:00', look: 'tiles', margin: '10px 0 0', labels: true },
+    { type: 'html', html: '<div class="lead" data-k="t:exit_tag" data-if="save"></div><div class="ticket"><svg class="paper" preserveAspectRatio="none" viewBox="0 0 254 102"><path d="M245,0C249.42,0 253,3.58 253,8V91C253,95.42 249.42,99 245,99H103C103,94.58 99.42,91 95,91C90.58,91 87,94.58 87,99H10C7.79,99 6,97.21 6,95V4C6,1.79 7.79,0 10,0H245Z" fill="#FFCE1F" fill-opacity="0.1"/><path d="M95,91C90.58,91 87,94.58 87,99H5C3.13,99 1.57,97.72 1.13,96C3.83,95.93 6,93.72 6,91C6,88.24 3.76,86 1,86V83C3.76,83 6,80.76 6,78C6,75.24 3.76,73 1,73V69C3.76,69 6,66.76 6,64C6,61.24 3.76,59 1,59V55C3.76,55 6,52.76 6,50C6,47.24 3.76,45 1,45V41C3.76,41 6,38.76 6,36C6,33.24 3.76,31 1,31V27C3.76,27 6,24.76 6,22C6,19.24 3.76,17 1,17V14C3.76,14 6,11.76 6,9C6,6.24 3.76,4 1,4L1,3.79C1.11,1.68 2.86,0 5,0H95V91Z" fill="#FFCE1F"/></svg><div class="l"><strong data-k="t:dont_leave_yet" data-lines="3"></strong></div><div class="r"><div class="plan-name" data-k="name"></div><div class="center price"><span class="now" data-k="now"></span><span class="per" data-k="slash"></span></div><div class="was" data-k="old" data-if="old"></div></div></div><p class="terms" data-k="offer_terms"></p><p class="terms" data-k="recurring"></p>' },
+    { type: 'space', dp: 0, weight: 1 }
+  ],
+  bottom: [
+    { type: 'cta', arrow: 'none', height: 54, size: 18, gap: 12, radius: 27, motion: 'pulse' },
+    { type: 'legal' }
+  ],
+  background_image: '../shared/art/full_3.webp',
+  background_scrim: 0
+});
+</script>
+</body>
+</html>

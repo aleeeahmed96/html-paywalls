@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="paywall" content="api=1, width=360, height=720, style=popup, theme=light, background=#00000000">
+<title>Seasonal popup 101: Christmas</title>
+<!-- A snowy sky, a tree and the saving on a blue ribbon. -->
+<script src="../paywall.js" data-preview='{"plans": ["offer", "weekly"], "query": {"intro": 1, "trial": "0", "plans": 1}}'></script>
+<script src="../shared/strings.js"></script>
+<script src="../shared/kit.js"></script>
+<script src="../shared/season.js"></script>
+<link rel="stylesheet" href="../shared/effects.css">
+<link rel="stylesheet" href="../shared/kit.css">
+<link rel="stylesheet" href="../shared/season.css">
+<style>
+@font-face { font-family: Jakarta; font-weight: 400 500; src: url(../shared/jakarta-regular.woff2); }
+@font-face { font-family: Jakarta; font-weight: 600; src: url(../shared/jakarta-semibold.woff2); }
+@font-face { font-family: Jakarta; font-weight: 700 800; src: url(../shared/jakarta-bold.woff2); }
+body, button { font-family: Jakarta, sans-serif; }
+body { background: transparent; text-align: center; }
+.pop .center { display: flex; justify-content: center; align-items: baseline; flex-wrap: wrap; }
+.now { font-weight: 800; white-space: nowrap; }
+.was { text-decoration: line-through; white-space: nowrap; }
+.pop img { width: auto; height: auto; }
+body, button { font-family: sans-serif; }
+
+.pop { width: 320px; overflow: hidden; padding-bottom: 18px; } .pop.over { overflow: visible; }
+.title-line { font-weight: 800; } .headline { font-size: 18px; font-weight: 700; line-height: 1.3; padding: 0 18px; position: relative; }
+.deal { position: relative; margin-top: 14px; } .was { font-size: 14px; color: var(--muted); } .now { font-size: 21px; } .per { font-weight: 700; font-size: 13px; } .terms { margin: 6px 22px 0; font-size: 10.5px; line-height: 1.4; color: var(--muted); }
+.pad { padding: 0 18px; position: relative; } .timer { position: relative; } .timer .box { min-width: 34px; padding: 6px; border-radius: 8px; background: var(--tile, rgba(127, 127, 127, .16)); font-weight: 800; font-size: 17px; } .timer .colon { margin: 6px 5px 0; }
+.cta.lit { box-shadow: 0 8px 18px -8px var(--accent); } .cta { padding: 0 18px; }
+
+.sky { position: relative; height: 212px; margin-bottom: 22px; background: linear-gradient(#cfe2f6, #f2f7fd); overflow: hidden; } .lights { position: absolute; top: 0; left: 0; right: 0; margin: 0; }
+.greet { position: absolute; left: 16px; top: 56px; width: 150px; text-align: start; color: #1c3d6e; } .greet b { display: block; font-size: 25px; line-height: 1.15; } .greet span { font-size: 15px; font-weight: 600; }
+.tree { position: absolute; right: 14px; bottom: 6px; width: 132px; } .box-a, .box-b { position: absolute; bottom: 8px; width: 42px; } .box-a { right: 118px; } .box-b { right: 6px; width: 48px; } .snow { position: absolute; left: -20px; right: -20px; bottom: -22px; height: 40px; border-radius: 50%; background: #fff; }
+.pw-dark .snow { background: var(--background); } .ribbon { position: absolute; left: 0; bottom: 6px; padding: 9px 16px 9px 14px; border-radius: 0 10px 10px 0; background: linear-gradient(90deg, #3c8df0, #1f5fc9); transform: rotate(-3deg); }
+</style>
+</head>
+<body>
+<script>
+Kit({
+  close_circle: true,
+  light: { background: '#ffffff', text: '#2b2b33', muted: '#8b8f9b', accent: '#f97316', accent_end: '#ef4444', on_accent: '#ffffff' },
+  dark: { background: '#17212f', text: '#ffffff', muted: '#9aa7b8', accent: '#f97316', accent_end: '#ef4444', on_accent: '#ffffff' },
+  close_circle_color: '#ffffff',
+  close_color: '#111',
+  top: [
+    { type: 'group', cls: 'sky', blocks: [
+      { type: 'scene', kind: 'snow', count: 34 },
+      { type: 'lights' },
+      { type: 'html', html: '<div class="greet"><b data-k="t:seasonal_christmas_title"></b><span data-k="t:seasonal_christmas_subtitle"></span></div><svg class="tree" viewBox="0 0 120 150"><path d="M54 132h12v12H54z" fill="#7a4b2a"/><path d="M60 14l22 34H72l18 28H76l24 32H20l24-32H30l18-28H38z" fill="#4f86b8"/><path d="M60 14l22 34H72l18 28H76l24 32H60z" fill="#2c5f8f"/><path d="M38 50q24 14 44-4M30 78q34 18 60-4M20 108q42 14 78-6" fill="none" stroke="#f7b733" stroke-width="2"/><path d="M60 2l3.500 8 8.500.700-6.500 5.600 2 8.300L60 20.200l-7.500 4.400 2-8.300L48 10.700l8.500-.700z" fill="#f7b733"/><g fill="#e2343a"><circle cx="48" cy="56" r="4"/><circle cx="74" cy="84" r="4"/><circle cx="42" cy="96" r="4"/></g><g fill="#f7b733"><circle cx="66" cy="66" r="3.500"/><circle cx="56" cy="110" r="3.500"/></g></svg><svg class="box-a" viewBox="0 0 40 40"><path d="M3 14h34v24H3z" fill="#3c8df0"/><path d="M1 9h38v7H1z" fill="#3c8df0"/><path d="M17 9h6v29h-6z" fill="#fff" opacity=".85"/><path d="M20 9C10-3 2 8 20 9zm0 0c10-12 18-1 0 0z" fill="none" stroke="#fff" stroke-width="2.500"/></svg><svg class="box-b" viewBox="0 0 40 40"><path d="M3 14h34v24H3z" fill="#e2343a"/><path d="M1 9h38v7H1z" fill="#e2343a"/><path d="M17 9h6v29h-6z" fill="#fff" opacity=".85"/><path d="M20 9C10-3 2 8 20 9zm0 0c10-12 18-1 0 0z" fill="none" stroke="#fff" stroke-width="2.500"/></svg><div class="snow"></div>' },
+      { type: 'group', cls: 'ribbon', blocks: [
+        { type: 'percent', look: 'white', size: 42 }
+      ] }
+    ] },
+    { type: 'html', html: '<div class="headline" data-k="t:seasonal_christmas_headline"></div>' },
+    { type: 'html', html: '<div class="deal"><div class="was" data-if="old" data-k="old"></div><div class="center"><span class="now" data-k="now"></span>&nbsp;<span class="per" data-k="per"></span></div><p class="terms" data-k="offer_terms"></p></div>' }
+  ],
+  bottom: [
+    { type: 'timer', time: '0', look: 'tiles', margin: '12px 0 0' },
+    { type: 'group', cls: 'pad', blocks: [
+      { type: 'cta', arrow: 'none', height: 52, size: 16.5, gap: 12, radius: 26, motion: 'shimmer', gradient: true, lit: true, weight: 800, k: 'unlock_off' },
+      { type: 'legal' }
+    ] }
+  ],
+  popup: true
+});
+</script>
+</body>
+</html>

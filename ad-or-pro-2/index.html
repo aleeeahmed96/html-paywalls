@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="paywall" content="api=1, width=360, height=720, style=popup, theme=light, background=#00000000">
+<title>Watch an ad or go Pro 2</title>
+<!-- The Watch Ad button sends custom:watch_ad to the app (vars.ad_action), which shows the rewarded ad. -->
+<script src="../paywall.js" data-preview='{"plans": ["weekly"], "query": {"plans": 1, "trial": "0"}}'></script>
+<script src="../shared/strings.js"></script>
+<script src="../shared/kit.js"></script>
+<link rel="stylesheet" href="../shared/effects.css">
+<link rel="stylesheet" href="../shared/kit.css">
+<link rel="preload" as="image" href="../shared/art/diamond.webp">
+<style>
+@font-face { font-family: Jakarta; font-weight: 400 500; src: url(../shared/jakarta-regular.woff2); }
+@font-face { font-family: Jakarta; font-weight: 600; src: url(../shared/jakarta-semibold.woff2); }
+@font-face { font-family: Jakarta; font-weight: 700 800; src: url(../shared/jakarta-bold.woff2); }
+body, button { font-family: Jakarta, sans-serif; }
+body { background: transparent; text-align: center; }
+.pop .center { display: flex; justify-content: center; align-items: baseline; flex-wrap: wrap; }
+.now { font-weight: 800; white-space: nowrap; }
+.was { text-decoration: line-through; white-space: nowrap; }
+.pop img { width: auto; height: auto; }
+
+.pop { padding: 24px 18px 20px; } .btn { height: 50px; border-radius: 25px; font-size: 15px; font-weight: 700; } .btn.block { display: block; width: 100%; margin-top: 12px; background: var(--grey); color: var(--text); text-transform: uppercase; } .btn.green { background: #46ad4e; color: #fff; } .pair { display: flex; margin-top: 18px; } .pair .btn { flex: 1; margin: 0; min-width: 0; } .pair .btn + .btn { margin-inline-start: 12px; }
+.links { display: flex; justify-content: flex-end; margin-top: 10px; } .links .btn { height: 44px; padding: 0 12px; font-weight: 500; background: none; } .links .btn + .btn { color: #2f6bec; font-weight: 800; text-transform: uppercase; } .hd { font-size: 20px; font-weight: 700; } .sub { margin: 6px 0 0; font-size: 14px; color: var(--muted); line-height: 1.4; } .terms { font-size: 11.5px; color: var(--muted); line-height: 1.4; margin: 9px 6px 0; }
+.price { margin-top: 10px; } .now { font-size: 16px; } .per { font-size: 14px; font-weight: 700; margin-inline-start: 4px; } .was { color: var(--old); font-size: 14px; margin: 0 8px; }
+
+.pop { overflow: hidden; padding: 30px 18px 16px; } .wash { position: absolute; left: -10%; right: -10%; top: 0; height: 300px; border-radius: 0 0 50% 50% / 0 0 14% 14%; background: linear-gradient(transparent, rgba(47, 181, 166, .18)); } .pop > *:not(.x):not(.wash) { position: relative; } .art { height: 104px !important; margin: 0 auto; } .hd { margin-top: 10px; }
+.benefits { margin: 16px 0 0; } .benefits, .benefits > div:not(.b) { display: flex; } .benefits .b { flex: 1 1 0; min-width: 0; flex-direction: column; align-items: center; text-align: center; font-size: 11px; margin: 0; padding: 0 3px; } .benefits .i { display: flex; align-items: center; justify-content: center; width: 38px; height: 38px; margin: 0 0 7px; border-radius: 50%; background: rgba(47, 181, 166, .22); } .benefits .i svg { width: 18px; height: 18px; } .cta { background: linear-gradient(var(--background), var(--background)) padding-box, linear-gradient(90deg, #a83df0, #f0379a) border-box; border: 2px solid transparent; } .cta span { background: linear-gradient(90deg, #a83df0, #f0379a); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.watch { width: 100%; height: 52px; margin-top: 10px; border-radius: 26px; background: linear-gradient(90deg, #ff4b4b, #ffab35); color: #fff; font-size: 17px; } .watch::before { content: "Ad"; margin-inline-end: 9px; padding: 2px 6px; border-radius: 5px; background: #2fb5a6; font-size: 12px; }.pop > .cta-box { order: 2; } .pop { display: flex; flex-direction: column; align-items: center; } .pop > *:not(.x):not(.wash) { width: 100%; } .pop > .art { object-fit: contain; } .watch { order: 1; margin-top: 16px; } .terms { order: 3; } .legal { order: 4; }
+</style>
+</head>
+<body>
+<script>
+Kit({
+  light: { background: '#f8f8f8', text: '#16161a', muted: '#6b6b74', accent: '#a83df0', on_accent: '#fff' },
+  dark: { background: '#1c1c20', text: '#fff', muted: '#a4a4ad', accent: '#c06bff', on_accent: '#fff' },
+  close_position: 'end',
+  top: [
+    { type: 'html', html: '<div class="wash"></div><img class="art" src="../shared/art/diamond.webp" alt=""><div class="hd" data-k="title:unlock_feature" ></div><p class="sub" data-k="t:rv_body"></p>' },
+    { type: 'benefits', icons: 'own', max: 3 }
+  ],
+  bottom: [
+    { type: 'cta', arrow: 'none', height: 52, size: 17, gap: 16, radius: 26, motion: 'none', k: 't:go_pro' },
+    { type: 'button', opt: 'ad_action', action: 'custom:watch_ad', key: 'watch_ad', cls: 'watch' },
+    { type: 'html', html: '<p class="terms" data-k="price_terms"></p>' },
+    { type: 'legal' }
+  ],
+  popup: true
+});
+</script>
+</body>
+</html>

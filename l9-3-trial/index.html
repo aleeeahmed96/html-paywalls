@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="paywall" content="api=1, width=360, height=720, theme=dark, background=#0e0f14">
+<title>Layout 9: Trial</title>
+<!-- Composed: a blue gradient, benefits, the trial switch and its timeline. -->
+<script src="../paywall.js"></script>
+<script src="../shared/strings.js"></script>
+<script src="../shared/lottie_light.min.js"></script>
+<script src="../shared/kit.js"></script>
+<link rel="stylesheet" href="../shared/effects.css">
+<link rel="stylesheet" href="../shared/kit.css">
+<style>
+body { background: linear-gradient(#1e2a5a, #0e0f14 70%) fixed; }
+</style>
+</head>
+<body>
+<script>
+Kit({
+  dark: { background: '#0e0f14', text: '#ffffff', muted: '#8c8c8c', accent: '#3f7bff', surface: '#1b2036', border: '#2c3452', card_line: '#171717', toggle: '#1b2036', badge: '#1a9955', trial_badge: '#1a9955', selected: '#3f7bff', row: '#1c1c1c', track: '#242424', sub: '#a0a0a0', step: '#1b2036', steps: '#6b98ff', step_title: '#8fb1ff' },
+  top: [
+    { type: 'space', dp: 44 },
+    { type: 'hero', weight: 1, max: 200, height: 150 },
+    { type: 'space', dp: 10 },
+    { type: 'title', size: 26 },
+    { type: 'space', dp: 14 },
+    { type: 'benefits', icons: 'tick', gap: 12, center: true, max: 3 },
+    { type: 'space', dp: 18 },
+    { type: 'toggle' },
+    { type: 'space', dp: 16 },
+    { type: 'steps', margin: '0 10px' }
+  ],
+  bottom: [
+    { type: 'cta' },
+    { type: 'price', kind: 'renew_trial', terms: false, size: 12, margin: '8px 0 0' },
+    { type: 'legal' }
+  ]
+});
+</script>
+</body>
+</html>

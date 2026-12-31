@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="paywall" content="api=1, width=360, height=720, theme=dark, background=#111111">
+<title>Layout 9: Scanner list</title>
+<!-- Composed: title, price, picture, list of plans. -->
+<script src="../paywall.js"></script>
+<script src="../shared/strings.js"></script>
+<script src="../shared/lottie_light.min.js"></script>
+<script src="../shared/kit.js"></script>
+<link rel="stylesheet" href="../shared/effects.css">
+<link rel="stylesheet" href="../shared/kit.css">
+<style>
+:root { --side: 22px; }
+</style>
+</head>
+<body>
+<script>
+Kit({
+  dark: { background: '#111111', text: '#ffffff', muted: '#8c8c8c', accent: '#0085f7', surface: '#171717', border: '#333333', card_line: '#171717', toggle: '#242424', badge: '#1a9955', trial_badge: '#1a9955', selected: '#0085f7', row: '#1c1c1c', track: '#242424', sub: '#a0a0a0' },
+  light: { background: '#ffffff', text: '#17171c', muted: '#6b6b6b', accent: '#0085f7', surface: '#f4f4f6', border: '#f3f3f3', toggle: '#f4f4f6', badge: '#1a9955', trial_badge: '#1a9955', selected: '#4ba4f0', row: '#f3f3f3', row_on: '#e3f0fc', track: '#e8e8e8' },
+  top: [
+    { type: 'space', dp: 56 },
+    { type: 'title', size: 26 },
+    { type: 'space', dp: 8 },
+    { type: 'price', kind: 'trial_then', size: 13 },
+    { type: 'space', dp: 10 },
+    { type: 'hero', weight: 1, max: 330, height: 220 },
+    { type: 'space', dp: 12 },
+    { type: 'plans', kind: 'list', max: 3 },
+    { type: 'space', dp: 6 }
+  ],
+  bottom: [
+    { type: 'cta' },
+    { type: 'legal' },
+    { type: 'space', dp: 8 }
+  ]
+});
+</script>
+</body>
+</html>

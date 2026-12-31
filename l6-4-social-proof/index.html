@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="paywall" content="api=1, width=360, height=720, theme=light, background=#ffffff">
+<title>Layout 6, option 4: Social proof</title>
+<!-- Laurels around your download count (data.downloads) and the trial. -->
+<script src="../paywall.js" data-preview='{"data": {"downloads": "10M+"}}'></script>
+<script src="../shared/strings.js"></script>
+<script src="../shared/kit.js"></script>
+<link rel="stylesheet" href="../shared/effects.css">
+<link rel="stylesheet" href="../shared/kit.css">
+<style>
+.glow { height: 52%; bottom: auto; background: radial-gradient(circle, rgba(43, 181, 166, .09) 0 4px, transparent 5px) 0 0 / 17px 17px; -webkit-mask-image: linear-gradient(#000 30%, transparent); }
+.title { padding-top: 6px; }
+</style>
+</head>
+<body>
+<script>
+Kit({
+  light: { background: '#ffffff', text: '#141b26', muted: '#8a919c', accent: '#2bb5a6', surface: '#ffffff', border: '#e8ebee', sub: '#a9afb7', divider: '#eef1f3' },
+  dark: { background: '#0f1214', text: '#ffffff', muted: '#9aa3a8', accent: '#2bb5a6', surface: '#1a1f22', border: '#2b3337', sub: '#8d969b' },
+  top: [
+    { type: 'title', size: 16, weight: 600, margin: '18px 44px 0' },
+    { type: 'space', dp: 24, weight: 1 },
+    { type: 'big_proof' },
+    { type: 'text', key: 'trusted', size: 17, color: 'var(--sub)', margin: '18px 20px 0', weight: 500 },
+    { type: 'space', dp: 24, weight: 1 },
+    { type: 'heading', key: 'start_trial', rules: true, size: 16, weight: 600, when: 'trial' },
+    { type: 'heading', rules: true, size: 16, weight: 600, when: 'no_trial' },
+    { type: 'space', dp: 30 },
+    { type: 'plans', kind: 'pills', max: 3, gap: 18 },
+    { type: 'price', kind: 'trial_then', size: 12, margin: '12px 0 0', terms: false },
+    { type: 'space', dp: 16, weight: 1 }
+  ],
+  bottom: [
+    { type: 'cta' },
+    { type: 'note' },
+    { type: 'legal' }
+  ]
+});
+</script>
+</body>
+</html>

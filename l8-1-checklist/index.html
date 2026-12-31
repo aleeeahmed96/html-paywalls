@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="paywall" content="api=1, width=360, height=720, theme=light, background=#ffffff">
+<title>Layout 8, option 1: Checklist</title>
+<!-- White, a picture, features in a card with ticks at the end. -->
+<script src="../paywall.js"></script>
+<script src="../shared/strings.js"></script>
+<script src="../shared/lottie_light.min.js"></script>
+<script src="../shared/kit.js"></script>
+<link rel="stylesheet" href="../shared/effects.css">
+<link rel="stylesheet" href="../shared/kit.css">
+<style>
+@font-face { font-family: Jakarta; font-weight: 400; src: url(../shared/jakarta-regular.woff2); }
+@font-face { font-family: Jakarta; font-weight: 600; src: url(../shared/jakarta-semibold.woff2); }
+@font-face { font-family: Jakarta; font-weight: 700 800; src: url(../shared/jakarta-bold.woff2); }
+body, button { font-family: Jakarta, sans-serif; }
+.toggle, .benefits.card { border-radius: 12px; }
+</style>
+</head>
+<body>
+<script>
+Kit({
+  light: { background: '#ffffff', text: '#16161a', muted: '#87878f', accent: '#e53046', surface: '#ffffff', border: '#ebebee', selected: '#e53046', badge: '#e53046' },
+  dark: { background: '#121214', text: '#ffffff', muted: '#9a9aa2', accent: '#e53046', surface: '#1b1b1f', border: '#2c2c32', selected: '#e53046', badge: '#e53046' },
+  top: [
+    { type: 'space', dp: 36 },
+    { type: 'hero', weight: 1, max: 230, height: 170 },
+    { type: 'space', dp: 14 },
+    { type: 'title', size: 25, weight: 700 },
+    { type: 'price', kind: 'trial_then', terms: false, size: 12.5, margin: '5px 0 0' },
+    { type: 'space', dp: 18 },
+    { type: 'benefits', icons: 'tick', end: true, card: true, gap: 20, size: 14.5 },
+    { type: 'space', dp: 14 },
+    { type: 'plans', kind: 'toggle', height: 58, radius: 12, due_kind: 'year', due_margin: '14px 4px 0' }
+  ],
+  bottom: [
+    { type: 'cta' },
+    { type: 'note' },
+    { type: 'legal' }
+  ]
+});
+</script>
+</body>
+</html>

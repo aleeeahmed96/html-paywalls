@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="paywall" content="api=1, width=360, height=720, theme=light, background=#f6f6f6">
+<title>Layout 4, option 1: Free vs Paid</title>
+<!-- A Free / Premium table over two plan cards. vars and data: see ../DESIGNS.md -->
+<script src="../paywall.js"></script>
+<script src="../shared/strings.js"></script>
+<script src="../shared/kit.js"></script>
+<link rel="stylesheet" href="../shared/effects.css">
+<link rel="stylesheet" href="../shared/kit.css">
+<style>
+.foot.sheet { border-radius: 20px 20px 0 0; box-shadow: 0 -4px 16px rgba(0, 0, 0, .05); }
+.premium-word { display: flex; justify-content: center; align-items: center; font-size: 26px; font-weight: 700; color: #fb7046; }
+.premium-word svg { width: 26px; height: 26px; margin: 0 9px; fill: #ff7e2d; }
+.table .band { display: none; }
+.table .head { min-height: 30px; background: rgba(43, 181, 166, .1); color: var(--text); }
+.table .head .a { color: #ff7e2d; }
+.table .head .p { color: inherit; font-size: 1em; font-weight: 600; }
+.table .a span { font-weight: 600; }
+.table .r + .r::before { display: none; }
+</style>
+</head>
+<body>
+<script>
+Kit({
+  sheet: true,
+  light: { background: '#f6f6f6', text: '#16161a', muted: '#75757e', accent: '#2bb5a6', surface: '#ffffff', border: '#ffffff', selected: '#5b68f5', badge: '#2bb5a6', sheet: '#ffffff', table: '#ffffff', table_line: '#ffffff', divider: '#f0f0f3', check: '#5b68f5', chip: '#d3efec', row_on: '#ffffff', mark: '#33c27e', cross: '#f96262' },
+  dark: { background: '#111114', text: '#ffffff', muted: '#9a9aa4', accent: '#2bb5a6', surface: '#1c1c21', border: '#1c1c21', selected: '#7a85ff', badge: '#2bb5a6', sheet: '#1c1c21', divider: '#2a2a31', check: '#7a85ff', chip: '#16403c', row_on: '#1c1c21', mark: '#33c27e', cross: '#f96262' },
+  top: [
+    { type: 'space', dp: 48 },
+    { type: 'html', html: '<div class="premium-word"><svg viewBox="0 0 24 24"><path d="M12 0c1.500 7.500 4.500 10.500 12 12-7.500 1.500-10.500 4.500-12 12C10.500 16.500 7.500 13.500 0 12c7.500-1.500 10.500-4.500 12-12z"/></svg><span data-k="t:premium"></span></div>' },
+    { type: 'title', size: 18, margin: '4px 0 16px' },
+    { type: 'table', look: 'wash', checks: 'mark', off: 'cross', subs: true, row: 48, pro_width: 76, free_width: 66 },
+    { type: 'heading', size: 18, margin: '16px 0 20px' },
+    { type: 'plans', kind: 'cards' },
+    { type: 'space', dp: 16 }
+  ],
+  bottom: [
+    { type: 'space', dp: 10 },
+    { type: 'price', kind: 'trial_then', size: 12 },
+    { type: 'cta', gap: 8 },
+    { type: 'legal' }
+  ]
+});
+</script>
+</body>
+</html>

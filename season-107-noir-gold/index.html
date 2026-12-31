@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="paywall" content="api=1, width=360, height=720, style=popup, theme=dark, background=#00000000">
+<title>Seasonal popup 107: Noir gold</title>
+<!-- Black with gold and one big saving. -->
+<script src="../paywall.js" data-preview='{"plans": ["offer", "weekly"], "query": {"intro": 1, "trial": "0", "plans": 1}}'></script>
+<script src="../shared/strings.js"></script>
+<script src="../shared/kit.js"></script>
+<script src="../shared/season.js"></script>
+<link rel="stylesheet" href="../shared/effects.css">
+<link rel="stylesheet" href="../shared/kit.css">
+<link rel="stylesheet" href="../shared/season.css">
+<style>
+@font-face { font-family: Jakarta; font-weight: 400 500; src: url(../shared/jakarta-regular.woff2); }
+@font-face { font-family: Jakarta; font-weight: 600; src: url(../shared/jakarta-semibold.woff2); }
+@font-face { font-family: Jakarta; font-weight: 700 800; src: url(../shared/jakarta-bold.woff2); }
+body, button { font-family: Jakarta, sans-serif; }
+body { background: transparent; text-align: center; }
+.pop .center { display: flex; justify-content: center; align-items: baseline; flex-wrap: wrap; }
+.now { font-weight: 800; white-space: nowrap; }
+.was { text-decoration: line-through; white-space: nowrap; }
+.pop img { width: auto; height: auto; }
+body, button { font-family: sans-serif; }
+
+.pop { width: 320px; overflow: hidden; padding-bottom: 18px; } .pop.over { overflow: visible; }
+.title-line { font-weight: 800; } .headline { font-size: 18px; font-weight: 700; line-height: 1.3; padding: 0 18px; position: relative; }
+.deal { position: relative; margin-top: 14px; } .was { font-size: 14px; color: var(--muted); } .now { font-size: 21px; } .per { font-weight: 700; font-size: 13px; } .terms { margin: 6px 22px 0; font-size: 10.5px; line-height: 1.4; color: var(--muted); }
+.pad { padding: 0 18px; position: relative; } .timer { position: relative; } .timer .box { min-width: 34px; padding: 6px; border-radius: 8px; background: var(--tile, rgba(127, 127, 127, .16)); font-weight: 800; font-size: 17px; } .timer .colon { margin: 6px 5px 0; }
+.cta.lit { box-shadow: 0 8px 18px -8px var(--accent); } .cta { padding: 0 18px; }
+
+.pop { background: linear-gradient(#1a1a1d, #101012); } .top { padding: 28px 40px 20px; background: #0d0d0f; } .top small { font-size: 12px; font-weight: 800; letter-spacing: .16em; color: #f3b73c; text-transform: uppercase; } .bf { margin-top: 6px; font-size: 27px; font-weight: 900; text-transform: uppercase; white-space: nowrap; background: linear-gradient(90deg, #fff 46%, #f3b73c 54%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.big { margin-top: 18px; } .big b { font-size: 60px; font-weight: 900; letter-spacing: -.04em; } .big span { font-size: 26px; font-weight: 900; color: #f3b73c; } .no-pct { font-size: 26px; font-weight: 800; color: #f3b73c; margin: 20px 16px 0; } .line-2 { margin: 6px 20px 0; font-size: 15px; color: #c9c9cf; } .now { font-size: 27px; } .per { font-size: 24px; }
+</style>
+</head>
+<body>
+<script>
+Kit({
+  close_circle: true,
+  dark: { background: '#141416', text: '#ffffff', muted: '#93939b', accent: '#ffdf80', accent_end: '#f3b73c', on_accent: '#1a1300' },
+  close_circle_color: '#323236',
+  close_color: '#fff',
+  top: [
+    { type: 'html', html: '<div class="top"><small data-k="t:seasonal_premium_label"></small><div class="bf" data-k="title:black_friday" ></div></div><div class="big" data-if="save"><b data-k="percent"></b> <span data-k="t:off_word"></span></div><div class="no-pct" data-if="!save" data-k="t:unlock_premium"></div><p class="line-2" data-k="t:seasonal_bf_noir_subtitle"></p>' },
+    { type: 'html', html: '<div class="deal"><div class="was" data-if="old" data-k="old"></div><div class="center"><span class="now" data-k="now"></span>&nbsp;<span class="per" data-k="per"></span></div><p class="terms" data-k="offer_terms"></p></div>' }
+  ],
+  bottom: [
+    { type: 'timer', time: '0', look: 'tiles', margin: '12px 0 0' },
+    { type: 'group', cls: 'pad', blocks: [
+      { type: 'cta', arrow: 'none', height: 52, size: 16.5, gap: 12, radius: 26, motion: 'shimmer', gradient: true, lit: true, weight: 800, k: 't:grab' },
+      { type: 'legal' }
+    ] }
+  ],
+  popup: true
+});
+</script>
+</body>
+</html>

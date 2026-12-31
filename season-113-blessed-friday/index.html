@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="paywall" content="api=1, width=360, height=720, theme=dark, background=#062019">
+<title>Seasonal paywall 113: Blessed Friday</title>
+<!-- Lanterns, an eight-point star and gold. -->
+<script src="../paywall.js" data-preview='{"plans": ["offer", "weekly"], "query": {"intro": 1, "trial": "0", "plans": 1}}'></script>
+<script src="../shared/strings.js"></script>
+<script src="../shared/kit.js"></script>
+<script src="../shared/season.js"></script>
+<link rel="stylesheet" href="../shared/effects.css">
+<link rel="stylesheet" href="../shared/kit.css">
+<link rel="stylesheet" href="../shared/season.css">
+<style>
+.note { font-size: 11px; }
+.title { font-weight: 900; }
+
+body { background: linear-gradient(#041a14, #0b3b2e) fixed; } .pattern { position: fixed !important; top: 0; left: 0; opacity: .1; } .title { background: linear-gradient(#ffedb5, #e9b949); -webkit-background-clip: text; background-clip: text; color: transparent; }
+</style>
+</head>
+<body>
+<script>
+Kit({
+  close_circle: true,
+  close_position: 'end',
+  dark: { background: '#062019', text: '#ffffff', muted: '#a9c0b7', check: '#e9b949', check_ink: '#1d1503', card: 'rgba(255, 255, 255, .06)', card_line: '#8c7230', accent: '#ffedb5', accent_mid: '#e9b949', accent_end: '#a8741a', on_accent: '#1d1503' },
+  top: [
+    { type: 'scene', kind: 'stars', count: 50, colors: '#ffedb5' },
+    { type: 'html', html: '<svg class="pattern" width="100%" height="100%"><defs><pattern id="pat" width="56" height="56" patternUnits="userSpaceOnUse"><path d="M28 6l6 9 11-2-2 11 9 6-9 6 2 11-11-2-6 9-6-9-11 2 2-11-9-6 9-6-2-11 11 2z" fill="none" stroke="#e9b949" stroke-width="1"/></pattern></defs><rect width="100%" height="100%" fill="url(#pat)"/></svg>' },
+    { type: 'lanterns' },
+    { type: 'space', dp: 4 },
+    { type: 'title', key: 'seasonal_blessed_friday_title', size: 33, lines: 1 },
+    { type: 'text', key: 'seasonal_paywall_bf_subtitle', size: 14.5, margin: '4px 0 0' },
+    { type: 'space', dp: 12 },
+    { type: 'star' },
+    { type: 'space', dp: 14 },
+    { type: 'benefits', icons: 'tick', center: true, gap: 12, size: 14.5, weight: 600, max: 4, features: [
+      { key: 'seasonal_feature_1' },
+      { key: 'seasonal_feature_2' },
+      { key: 'seasonal_feature_3' },
+      { key: 'seasonal_feature_4' }
+    ] },
+    { type: 'space', dp: 16 },
+    { type: 'html', html: '<div class="price-box"><div class="offer" dir="ltr"><s data-if="old" data-k="old"></s><b data-k="now"></b><span data-k="per"></span></div></div>' }
+  ],
+  bottom: [
+    { type: 'cta', arrow: 'none', height: 56, size: 18, radius: 28, gradient: true, lit: true, k: 'unlock_off', motion: 'shimmer', gap: 14, weight: 800 },
+    { type: 'text', k: 'offer_terms', size: 11, color: 'var(--muted)', margin: '8px 8px 0' },
+    { type: 'note', k: 'terms', gap: 2 },
+    { type: 'legal' }
+  ]
+});
+</script>
+</body>
+</html>

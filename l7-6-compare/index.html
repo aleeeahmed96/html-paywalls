@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="paywall" content="api=1, width=360, height=720, theme=dark, background=#000000">
+<title>Layout 7, option 6: Compare</title>
+<!-- A Free / Pro table. plan_selector: toggle, switch or list. -->
+<script src="../paywall.js"></script>
+<script src="../shared/strings.js"></script>
+<script src="../shared/kit.js"></script>
+<link rel="stylesheet" href="../shared/effects.css">
+<link rel="stylesheet" href="../shared/kit.css">
+<style>
+:root { --side: 26px; }
+.glow { height: 260px; bottom: auto; background: linear-gradient(var(--glow), transparent); }
+.table .head { font-size: 14px; }
+.table .r + .r::before { right: 110px; }
+</style>
+</head>
+<body>
+<script>
+Kit({
+  dark: { background: '#000000', glow: '#0e3322', text: '#ffffff', muted: '#8b8f8d', accent: '#0db581', surface: '#121413', border: '#222423', toggle: '#03211a', toggle_line: '#1f8366', table: '#121413', table_line: '#222423', divider: '#222423', pro: '#0db581', pro_fill: '#0b2a20', pro_line: '#0c7050', badge: '#ffffff', badge_text: '#0b0b0c', trial_badge: '#ffffff', selected: '#0db581', free_tick: '#3a3d3c' },
+  light: { background: '#ffffff', glow: '#d9f5ea', text: '#101412', muted: '#727976', accent: '#0db581', surface: '#f5f7f6', border: '#e2e8e5', toggle: '#eafaf4', toggle_line: '#0db581', table: '#f8faf9', divider: '#e8edea', pro: '#0a9a6d', pro_fill: '#dff5ec', pro_line: '#0db581', badge: '#0b7f5a', trial_badge: '#0b7f5a', selected: '#0db581', free_tick: '#c4cbc8' },
+  top: [
+    { type: 'space', dp: 66 },
+    { type: 'title', size: 25 },
+    { type: 'price', kind: 'trial_then', size: 13, margin: '10px 16px 0' },
+    { type: 'space', dp: 20, weight: 1 },
+    { type: 'table', look: 'framed', off: 'cross', head: 'whats_included', pro: 'pro', row: 47, pro_width: 84, free_width: 64 },
+    { type: 'space', dp: 20, weight: 1 },
+    { type: 'plans', kind: 'toggle', height: 62, radius: 22, due_margin: '18px 0 0' },
+    { type: 'space', dp: 2 }
+  ],
+  bottom: [
+    { type: 'cta', height: 66, radius: 33 },
+    { type: 'legal' }
+  ]
+});
+</script>
+</body>
+</html>

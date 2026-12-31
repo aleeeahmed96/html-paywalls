@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="paywall" content="api=1, width=360, height=720, style=popup, theme=dark, background=#00000000">
+<title>Remove ads popup 2: Sorry for the ads</title>
+<!-- An example ad crossed out, then the price on glass. -->
+<script src="../paywall.js" data-preview='{"plans": ["lifetime"], "query": {"once": 1, "plans": 1}}'></script>
+<script src="../shared/strings.js"></script>
+<script src="../shared/kit.js"></script>
+<link rel="stylesheet" href="../shared/effects.css">
+<link rel="stylesheet" href="../shared/kit.css">
+<style>
+@font-face { font-family: Jakarta; font-weight: 400 500; src: url(../shared/jakarta-regular.woff2); }
+@font-face { font-family: Jakarta; font-weight: 600; src: url(../shared/jakarta-semibold.woff2); }
+@font-face { font-family: Jakarta; font-weight: 700 800; src: url(../shared/jakarta-bold.woff2); }
+body, button { font-family: Jakarta, sans-serif; }
+body { background: transparent; text-align: center; }
+.pop .center { display: flex; justify-content: center; align-items: baseline; flex-wrap: wrap; }
+.now { font-weight: 800; white-space: nowrap; }
+.was { text-decoration: line-through; white-space: nowrap; }
+.pop img { width: auto; height: auto; }
+.pop { overflow: hidden; padding-bottom: 18px; background: linear-gradient(#4b148f, #7c0f50); } .art { height: 176px !important; margin: 30px auto 0; } .h { font-size: 23px; font-weight: 700; margin-top: 14px; } .h em { font-style: normal; color: #ffb52e; } .sub { margin: 8px 24px 0; font-size: 14px; line-height: 1.4; color: var(--muted); } .line-p { display: flex; justify-content: center; align-items: baseline; margin-top: 14px; font-size: 14px; } .now { font-size: 18px; } .pad { padding: 0 16px; } .glass { margin: 14px 18px 0; padding: 12px; border-radius: 14px; background: rgba(255, 255, 255, .12); border: 1px solid rgba(255, 255, 255, .2); } .glass .line-p { margin: 0; } .glass p { margin: 5px 0 0; font-size: 12.5px; color: var(--muted); } .terms { font-size: 11px; color: var(--muted); margin: 10px 16px 0; } .fake { position: relative; margin: 52px 34px 0; padding: 12px; border-radius: 16px; background: rgba(255, 255, 255, .93); text-align: start; } .pic { height: 84px; border-radius: 10px; background: linear-gradient(120deg, #9db7f5, #c7a5f2); display: flex; justify-content: center; } .pic svg { width: 90px; } .fake span { display: block; height: 9px; width: 72%; margin-top: 9px; border-radius: 5px; background: #cfd3de; } .fake .s { width: 48%; } .fake u { display: block; height: 26px; margin-top: 11px; border-radius: 13px; background: #aebbdc; } .ad { position: absolute; top: 18px; left: 18px; padding: 1px 7px; border-radius: 4px; background: #ffb52e; color: #3a2400; font-size: 11px; font-weight: 700; font-style: normal; } .ban { position: absolute; width: 104px; height: 104px; left: 50%; top: 50%; margin: -52px 0 0 -52px; }
+</style>
+</head>
+<body>
+<script>
+Kit({
+  dark: { background: '#4b148f', text: '#ffffff', muted: '#cbb6df', accent: '#fb8a1e', accent_end: '#f0415a', on_accent: '#ffffff' },
+  close_position: 'end',
+  close_circle: true,
+  close_circle_color: '#7440a6',
+  close_color: '#fff',
+  top: [
+    { type: 'html', html: '<div class="fake"><div class="pic"><svg viewBox="0 0 40 40"><path d="M4 32l11-14 8 9 5-6 8 11z" fill="#fff" opacity=".7"/><circle cx="28" cy="12" r="4" fill="#fff" opacity=".7"/></svg></div><i class="ad">Ad</i><span></span><span class="s"></span><u></u><svg class="ban" viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="none" stroke="#ff3b30" stroke-width="11"/><path d="M21 21l58 58" stroke="#ff3b30" stroke-width="11"/></svg></div><div class="h"><em data-k="t:stay_focused"></em> <span data-k="t:go_ad_free"></span></div><p class="sub" data-k="t:ad_free_sub"></p><div class="glass"><div class="line-p"><span class="now" data-k="now"></span>&nbsp;-&nbsp;<span class="per" data-k="ra_per"></span></div><p data-k="terms"></p></div>' }
+  ],
+  bottom: [
+    { type: 'group', cls: 'pad', blocks: [
+      { type: 'cta', arrow: 'none', height: 52, size: 17, gap: 16, radius: 26, motion: 'pulse', gradient: true, k: 't:go_ads_free' }
+    ] },
+    { type: 'legal' }
+  ],
+  popup: true
+});
+</script>
+</body>
+</html>

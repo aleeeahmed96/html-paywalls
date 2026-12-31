@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="paywall" content="api=1, width=360, height=720, theme=light, background=#ffffff">
+<title>Layout 6, option 2: Feature slider</title>
+<!-- Slides over a Premium card, the trial and what is due. -->
+<script src="../paywall.js"></script>
+<script src="../shared/strings.js"></script>
+<script src="../shared/lottie_light.min.js"></script>
+<script src="../shared/kit.js"></script>
+<link rel="stylesheet" href="../shared/effects.css">
+<link rel="stylesheet" href="../shared/kit.css">
+<style>
+.glow { height: 300px; bottom: auto; background: linear-gradient(#f0faf4, transparent); }
+.pw-dark .glow { background: linear-gradient(#12302a, transparent); }
+.toggle { background: none; font-weight: 500; }
+.toggle .tick { width: 20px; height: 20px; }
+</style>
+</head>
+<body>
+<script>
+Kit({
+  light: { background: '#ffffff', text: '#141b26', muted: '#8a919c', accent: '#2bb5a6', surface: '#ffffff', border: '#e8ebee', sub: '#a9afb7', divider: '#eef1f3', card: '#f3f5f8', chip: '#f6f9fd' },
+  dark: { background: '#0f1214', text: '#ffffff', muted: '#9aa3a8', accent: '#2bb5a6', surface: '#1a1f22', border: '#2b3337', sub: '#8d969b', chip: '#1a1f22' },
+  top: [
+    { type: 'space', dp: 48 },
+    { type: 'slider', weight: 1, height: 190, titles: true, title_size: 22, title_weight: 700, dots: 'pill-dots' },
+    { type: 'space', dp: 20 },
+    { type: 'premium_card' },
+    { type: 'space', dp: 12 },
+    { type: 'plans', kind: 'toggle', height: 54, radius: 16, due_kind: 'today', due_look: 'ring', due_margin: '14px 0 0' }
+  ],
+  bottom: [
+    { type: 'cta', gap: 22 },
+    { type: 'note' },
+    { type: 'legal' }
+  ]
+});
+</script>
+</body>
+</html>

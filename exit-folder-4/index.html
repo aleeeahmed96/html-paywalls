@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="paywall" content="api=1, width=360, height=720, style=popup, theme=light, background=#00000000">
+<title>Exit popup 4: Red folder</title>
+<!-- A red folder with the extra saving. vars.exit_action says what Exit does. -->
+<script src="../paywall.js" data-preview='{"plans": ["offer", "weekly"], "query": {"intro": 1, "trial": "0", "plans": 1}}'></script>
+<script src="../shared/strings.js"></script>
+<script src="../shared/kit.js"></script>
+<link rel="stylesheet" href="../shared/effects.css">
+<link rel="stylesheet" href="../shared/kit.css">
+<link rel="preload" as="image" href="../shared/art/pdf_doc.webp">
+<link rel="preload" as="image" href="../shared/art/underline_white.webp">
+<style>
+@font-face { font-family: Jakarta; font-weight: 400 500; src: url(../shared/jakarta-regular.woff2); }
+@font-face { font-family: Jakarta; font-weight: 600; src: url(../shared/jakarta-semibold.woff2); }
+@font-face { font-family: Jakarta; font-weight: 700 800; src: url(../shared/jakarta-bold.woff2); }
+body, button { font-family: Jakarta, sans-serif; }
+body { background: transparent; text-align: center; }
+.pop .center { display: flex; justify-content: center; align-items: baseline; flex-wrap: wrap; }
+.now { font-weight: 800; white-space: nowrap; }
+.was { text-decoration: line-through; white-space: nowrap; }
+.pop img { width: auto; height: auto; }
+
+.pop { padding: 24px 18px 20px; } .btn { height: 50px; border-radius: 25px; font-size: 15px; font-weight: 700; } .btn.block { display: block; width: 100%; margin-top: 12px; background: var(--grey); color: var(--text); text-transform: uppercase; } .btn.green { background: #46ad4e; color: #fff; } .pair { display: flex; margin-top: 18px; } .pair .btn { flex: 1; margin: 0; min-width: 0; } .pair .btn + .btn { margin-inline-start: 12px; }
+.links { display: flex; justify-content: flex-end; margin-top: 10px; } .links .btn { height: 44px; padding: 0 12px; font-weight: 500; background: none; } .links .btn + .btn { color: #2f6bec; font-weight: 800; text-transform: uppercase; } .hd { font-size: 20px; font-weight: 700; } .sub { margin: 6px 0 0; font-size: 14px; color: var(--muted); line-height: 1.4; } .terms { font-size: 11.5px; color: var(--muted); line-height: 1.4; margin: 9px 6px 0; }
+.price { margin-top: 10px; } .now { font-size: 16px; } .per { font-size: 14px; font-weight: 700; margin-inline-start: 4px; } .was { color: var(--old); font-size: 14px; margin: 0 8px; }
+.timer .box { width: 62px; padding: 11px 0; border-radius: 10px; border: 1px solid #ee6a70; background: rgba(238, 21, 21, .1); color: #e8323c; font-size: 16px; font-weight: 700; } .timer .colon { margin: 9px 7px 0; font-weight: 800; } .up { display: inline-block; margin-top: 14px; padding: 5px 14px; border-radius: 16px; border: 1px solid #ee3a3a; background: rgba(238, 21, 21, .09); color: #e2262e; font-size: 13px; }
+.pop { width: 320px; margin-top: 50px; padding: 0 0 16px; border-radius: 14px; } .folder { position: relative; height: 92px; border-radius: 14px 14px 0 0; background: linear-gradient(115deg, transparent 45%, #ff5a58 45%) 0 0 / 100% 46px no-repeat; display: flex; align-items: center; padding: 14px 18px 0; color: #fff; text-align: start; } .ban4 { position: absolute; left: 0; top: 0; width: 100%; height: 100%; } .folder .doc-art { position: relative; height: 40px !important; margin-inline-end: 12px; } .folder div { position: relative; } .folder strong { display: block; font-size: 16px; } .folder .under { width: 84px !important; } .extra { margin: 14px 12px 0; font-size: 23px; font-weight: 700; letter-spacing: .06em; } .n4 { display: flex; justify-content: center; align-items: center; } .n4 b { font-size: 62px; line-height: 1.1; font-weight: 800; } .n4 span { margin-left: 7px; font-size: 17px; font-weight: 800; line-height: 1.15; } .n4 i { font-style: normal; } .lim { font-size: 13px; color: var(--muted); margin-top: 6px; } .pad { padding: 0 22px; }
+</style>
+</head>
+<body>
+<script>
+Kit({
+  light: { accent: '#ee1515', on_accent: '#ffffff', background: '#eff4f8', text: '#16161a', muted: '#75757e', old: '#f05a5a' },
+  dark: { accent: '#ee1515', on_accent: '#ffffff', background: '#1a1e23', text: '#ffffff', muted: '#a2a2aa', old: '#ff7b7b' },
+  popup: true,
+  close_position: 'end',
+  top: [
+    { type: 'html', html: '<div class="folder"><svg class="ban4" preserveAspectRatio="none" viewBox="0 0 346 113"><path d="M0,0H147.89L169.7,37H346V94L321,113H24L0,94L0,0Z" fill="#ED1515"/></svg><img class="doc-art" src="../shared/art/pdf_doc.webp" alt=""><div><strong data-k="t:dont_leave_yet"></strong><img class="under" src="../shared/art/underline_white.webp" alt=""></div></div><div class="up">🎉 <span data-k="t:if_upgrade"></span></div><div class="extra" data-k="t:extra" data-if="save"></div><div class="n4" data-if="save" dir="ltr"><b data-k="number"></b><span>%<br><i data-k="t:off_word"></i></span></div><div class="extra" data-k="t:unlock_premium" data-if="!save"></div><div class="lim" data-k="t:limited_offer"></div>' },
+    { type: 'timer', time: '04:00', look: 'tiles', margin: '12px 0 0' },
+    { type: 'html', html: '<div class="center price"><span class="now" data-k="now"></span><span class="per" data-k="per"></span><span class="was" data-k="old" data-if="old"></span></div><p class="terms" data-k="offer_terms"></p>' }
+  ],
+  bottom: [
+    { type: 'group', cls: 'pad', blocks: [
+      { type: 'cta', arrow: 'none', height: 50, size: 17, gap: 12, radius: 26, motion: 'pulse' }
+    ] },
+    { type: 'note', k: 'recurring' },
+    { type: 'legal' }
+  ],
+  close_circle: true,
+  close_top: '-44px',
+  close_side: '0px',
+  close_circle_color: '#8d8890',
+  close_color: '#fff'
+});
+</script>
+</body>
+</html>

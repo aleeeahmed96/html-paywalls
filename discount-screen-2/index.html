@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="paywall" content="api=1, width=360, height=720, theme=light, background=#fbf3f0">
+<title>Discount screen 2: Gift</title>
+<!-- A gift in two hands over a framed plan card. -->
+<script src="../paywall.js" data-preview='{"plans": ["offer", "weekly"], "query": {"intro": 1, "trial": "0", "plans": 1}}'></script>
+<script src="../shared/strings.js"></script>
+<script src="../shared/kit.js"></script>
+<link rel="stylesheet" href="../shared/effects.css">
+<link rel="stylesheet" href="../shared/kit.css">
+<link rel="preload" as="image" href="../shared/art/full_2.webp">
+<link rel="preload" as="image" href="../shared/art/gift_hands.webp">
+<style>
+@font-face { font-family: Jakarta; font-weight: 400 500; src: url(../shared/jakarta-regular.woff2); }
+@font-face { font-family: Jakarta; font-weight: 600; src: url(../shared/jakarta-semibold.woff2); }
+@font-face { font-family: Jakarta; font-weight: 700 800; src: url(../shared/jakarta-bold.woff2); }
+body, button { font-family: Jakarta, sans-serif; }
+
+.pop .center { display: flex; justify-content: center; align-items: baseline; flex-wrap: wrap; }
+.now { font-weight: 800; white-space: nowrap; }
+.was { text-decoration: line-through; white-space: nowrap; }
+.pop img { width: auto; height: auto; }
+
+body { background: var(--background); } .body > *, .foot > * { position: relative; } .html { width: 100%; } .hero-box { flex: 1 1 200px; min-height: 130px; display: flex; flex-direction: column; justify-content: center; align-items: center; }
+.price { flex-wrap: nowrap; } .now { font-size: 24px; } .per { font-size: 14px; margin-inline-start: 4px; } .was { color: var(--old); font-size: 14px; margin-top: 4px; } .terms { font-size: 12px; line-height: 1.4; color: var(--muted); margin: 6px 4px 0; } .center { display: flex; justify-content: center; align-items: baseline; } .body { text-align: center; }
+.pw-dark .back { opacity: .13; }
+
+.outlined { transform: rotate(-4deg); color: #f0662b; } .outlined b { display: block; font-size: 25px; } .outlined strong { display: block; font-size: 46px; line-height: 1.15; font-weight: 800; color: #fff; -webkit-text-stroke: 2px #f0662b; text-shadow: 3px 3px 0 #f0662b; } .gift-art { height: 100%; max-height: 250px; width: auto; min-height: 0; }
+.lilac { padding: 16px 12px; border-radius: 20px; border: 5px solid rgba(255, 255, 255, .85); background: #ddddfb; color: #16161a; box-shadow: 0 6px 22px rgba(90, 80, 200, .16); } .lilac .terms { color: #5f5f74; } .blue { display: inline-block; margin-bottom: 8px; padding: 4px 16px; border-radius: 14px; background: #4a55f0; color: #fff; font-size: 13px; font-weight: 600; } .was { color: #ee1515; } .hero-box { min-height: 150px; }
+</style>
+</head>
+<body>
+<script>
+Kit({
+  light: { accent: '#ff9a2b', on_accent: '#ffffff', background: '#fbf3f0', text: '#16161a', muted: '#75757e', old: '#f05a5a', accent_end: '#fb5a2a' },
+  dark: { accent: '#ff9a2b', on_accent: '#ffffff', background: '#191417', text: '#ffffff', muted: '#a2a2aa', old: '#ff7b7b', accent_end: '#fb5a2a' },
+  close_circle: true,
+  close_position: 'end',
+  top: [
+    { type: 'space', dp: 58 },
+    { type: 'html', html: '<div class="outlined"><b data-k="t:special_discount" data-if="save"></b><strong data-k="off" data-if="save"></strong><b data-k="t:unlock_premium" data-if="!save"></b></div><div class="hero-box"><img class="gift-art" src="../shared/art/gift_hands.webp" alt=""></div>' },
+    { type: 'timer', time: '0', look: 'tiles', margin: '0 0 14px' },
+    { type: 'html', html: '<div class="lilac"><span class="blue" data-k="name"></span><div class="center price"><span class="now" data-k="now"></span><span class="per" data-k="slash"></span></div><div class="was" data-k="old" data-if="old"></div><p class="terms" data-k="offer_terms"></p></div><p class="terms" data-k="recurring"></p>' }
+  ],
+  bottom: [
+    { type: 'cta', arrow: 'none', height: 54, size: 18, gap: 12, radius: 27, motion: 'pulse', gradient: true },
+    { type: 'legal' }
+  ],
+  background_image: '../shared/art/full_2.webp',
+  background_scrim: 0
+});
+</script>
+</body>
+</html>

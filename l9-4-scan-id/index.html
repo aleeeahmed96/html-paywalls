@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="paywall" content="api=1, width=360, height=720, theme=dark, background=#000000">
+<title>Layout 9: Scan ID</title>
+<!-- Composed: tall slides, pill rows and an orange button. -->
+<script src="../paywall.js"></script>
+<script src="../shared/strings.js"></script>
+<script src="../shared/lottie_light.min.js"></script>
+<script src="../shared/kit.js"></script>
+<link rel="stylesheet" href="../shared/effects.css">
+<link rel="stylesheet" href="../shared/kit.css">
+<style>
+:root { --side: 26px; }
+.compact .is-on .radio .tick circle { fill: #2e84f8; }
+</style>
+</head>
+<body>
+<script>
+Kit({
+  dark: { background: '#000000', text: '#ffffff', muted: '#9b9b9b', accent: '#f2d033', accent_mid: '#eea62d', accent_end: '#ed7125', on_accent: '#ffffff', surface: '#000000', border: '#5a5a5a', selected: '#2e84f8', row_on: '#051b30', row_on_line: '#4a6a8a', check: '#2e84f8', corner: '#c4902f', dot: '#3c89d1', dot_on: '#2a89eb', rule: '#3a6fd8', radio: '#ffffff' },
+  top: [
+    { type: 'space', dp: 20 },
+    { type: 'slider', weight: 1, height: 300, bleed_height: 392, titles: true, title_size: 26 },
+    { type: 'space', dp: 20 },
+    { type: 'heading', rules: true, size: 18, weight: 500 },
+    { type: 'price', kind: 'trial_then', size: 13, margin: '16px 24px 0' },
+    { type: 'space', dp: 22 },
+    { type: 'plans', kind: 'compact', row: 56, gap: 14, max: 3 },
+    { type: 'space', dp: 10 }
+  ],
+  bottom: [
+    { type: 'cta', gradient: true, motion: 'none' },
+    { type: 'legal' },
+    { type: 'space', dp: 6 }
+  ]
+});
+</script>
+</body>
+</html>

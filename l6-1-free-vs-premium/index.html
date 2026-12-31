@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="paywall" content="api=1, width=360, height=720, theme=light, background=#ffffff">
+<title>Layout 6, option 1: Free vs Premium</title>
+<!-- A gold seal over a tall table. -->
+<script src="../paywall.js"></script>
+<script src="../shared/strings.js"></script>
+<script src="../shared/kit.js"></script>
+<link rel="stylesheet" href="../shared/effects.css">
+<link rel="stylesheet" href="../shared/kit.css">
+<style>
+.glow { height: 330px; bottom: auto; background: radial-gradient(ellipse at 50% 20%, var(--warm, rgba(255, 196, 110, .22)), transparent 70%); }
+.table .head { min-height: 44px; font-size: 15px; font-weight: 500; }
+.table .head .p { color: var(--text); font-weight: 700; font-size: 1em; }
+.table .head::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--accent); opacity: .3; }
+.table .a { font-weight: 500; font-size: 14px; }
+</style>
+</head>
+<body>
+<script>
+Kit({
+  light: { background: '#ffffff', text: '#141b26', muted: '#8a919c', accent: '#2bb5a6', surface: '#ffffff', border: '#e8ebee', sub: '#a9afb7', divider: '#eef1f3' },
+  dark: { background: '#0f1214', text: '#ffffff', muted: '#9aa3a8', accent: '#2bb5a6', surface: '#1a1f22', border: '#2b3337', sub: '#8d969b' },
+  top: [
+    { type: 'space', dp: 40, weight: 1 },
+    { type: 'seal', size: 76, gold: true },
+    { type: 'space', dp: 16 },
+    { type: 'title', size: 24, upper: true, weight: 800 },
+    { type: 'price', kind: 'trial_then', size: 12, margin: '6px 0 0' },
+    { type: 'space', dp: 14 },
+    { type: 'table', look: 'tall', row: 50, pro_width: '27%', free_width: '17%', free: 'free' },
+    { type: 'plans', kind: 'list', max: 3, margin: '22px 0 0', when: 'plans' },
+    { type: 'space', dp: 12, weight: 1 }
+  ],
+  bottom: [
+    { type: 'cta' },
+    { type: 'legal' },
+    { type: 'space', dp: 6 }
+  ]
+});
+</script>
+</body>
+</html>

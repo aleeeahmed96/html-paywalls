@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="paywall" content="api=1, width=360, height=720, theme=light, background=#ffffff">
+<title>Layout 6, option 3: Feature graphic</title>
+<!-- A picture, the title and a short checklist. -->
+<script src="../paywall.js"></script>
+<script src="../shared/strings.js"></script>
+<script src="../shared/lottie_light.min.js"></script>
+<script src="../shared/kit.js"></script>
+<link rel="stylesheet" href="../shared/effects.css">
+<link rel="stylesheet" href="../shared/kit.css">
+</head>
+<body>
+<script>
+Kit({
+  light: { background: '#ffffff', text: '#141b26', muted: '#8a919c', accent: '#2bb5a6', surface: '#ffffff', border: '#e8ebee', sub: '#a9afb7', divider: '#eef1f3' },
+  dark: { background: '#0f1214', text: '#ffffff', muted: '#9aa3a8', accent: '#2bb5a6', surface: '#1a1f22', border: '#2b3337', sub: '#8d969b' },
+  top: [
+    { type: 'space', dp: 60 },
+    { type: 'hero', weight: 1, max: 260, height: 200 },
+    { type: 'space', dp: 20 },
+    { type: 'title', size: 24 },
+    { type: 'price', kind: 'trial_comma', size: 12, margin: '4px 0 0' },
+    { type: 'space', dp: 28 },
+    { type: 'benefits', icons: 'soft', gap: 22, size: 15, margin: '0 0 0 14px' },
+    { type: 'plans', kind: 'list', margin: '26px 0 0', when: 'plans' },
+    { type: 'space', dp: 8, weight: 1 }
+  ],
+  bottom: [
+    { type: 'cta' },
+    { type: 'legal' },
+    { type: 'space', dp: 8 }
+  ]
+});
+</script>
+</body>
+</html>

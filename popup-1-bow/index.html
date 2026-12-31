@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="paywall" content="api=1, width=360, height=720, style=popup, theme=light, background=#00000000">
+<title>Discount popup 1: Bow</title>
+<!-- A red bow and price tags. A plan without a discount shows a crown instead. -->
+<script src="../paywall.js" data-preview='{"plans": ["offer", "weekly"], "query": {"intro": 1, "trial": "0", "plans": 1}}'></script>
+<script src="../shared/strings.js"></script>
+<script src="../shared/kit.js"></script>
+<link rel="stylesheet" href="../shared/effects.css">
+<link rel="stylesheet" href="../shared/kit.css">
+<link rel="preload" as="image" href="../shared/art/bow_ribbon.webp">
+<link rel="preload" as="image" href="../shared/art/crown_red.webp">
+<link rel="preload" as="image" href="../shared/art/tag_percent.webp">
+<link rel="preload" as="image" href="../shared/art/tag_red.webp">
+<style>
+@font-face { font-family: Jakarta; font-weight: 400 500; src: url(../shared/jakarta-regular.woff2); }
+@font-face { font-family: Jakarta; font-weight: 600; src: url(../shared/jakarta-semibold.woff2); }
+@font-face { font-family: Jakarta; font-weight: 700 800; src: url(../shared/jakarta-bold.woff2); }
+body, button { font-family: Jakarta, sans-serif; }
+body { background: transparent; text-align: center; }
+.pop .center { display: flex; justify-content: center; align-items: baseline; flex-wrap: wrap; }
+.now { font-weight: 800; white-space: nowrap; }
+.was { text-decoration: line-through; white-space: nowrap; }
+.pop img { width: auto; height: auto; }
+
+.pop { background: linear-gradient(#f9c4c6, var(--background) 26%); padding-bottom: 14px; }
+.pw-dark .pop { background: linear-gradient(#5b2226, var(--background) 30%); }
+.ribbon { height: 118px; margin-top: 28px; overflow: hidden; } .ribbon img { width: 100%; }
+.small { font-size: 15px; color: var(--muted); } .big { font-size: 19px; font-weight: 700; margin-top: 5px; padding: 0 16px; }
+.tags { position: relative; height: 146px; width: 170px; margin: 12px auto 0; } .tags img { position: absolute; }
+.tag-a { left: -30px; top: -20px; height: 190px !important; } .tag-b { left: 12px; top: 0; height: 146px !important; }
+.tags b { position: absolute; left: 14px; top: 56px; width: 80px; color: #fff; font-size: 46px; line-height: 1.2; }
+.crown-art { width: 130px !important; margin: 12px auto; }
+.price { margin: 8px 10px 0; } .now { font-size: 22px; } .per { font-size: 15px; margin: 0 8px 0 3px; color: var(--muted); } .was { color: var(--old); font-size: 15px; }
+.terms { margin: 10px 24px 0; font-size: 13px; line-height: 1.4; } .pad { padding: 0 18px; }
+</style>
+</head>
+<body>
+<script>
+Kit({
+  light: { accent: '#8a5cff', on_accent: '#ffffff', background: '#ffffff', text: '#16161a', muted: '#75757e', old: '#f05a5a', accent_end: '#fb3ea9' },
+  dark: { accent: '#8a5cff', on_accent: '#ffffff', background: '#1b1b1f', text: '#ffffff', muted: '#a2a2aa', old: '#ff7b7b', accent_end: '#fb3ea9' },
+  close_circle: true,
+  close_circle_color: '#5f4a48',
+  close_color: '#fff',
+  top: [
+    { type: 'html', html: '<div class="ribbon"><img class="" src="../shared/art/bow_ribbon.webp" alt=""></div><div class="small" data-k="t:offering_a" data-if="save"></div><div class="big" data-k="t:special_discount" data-if="save"></div><div class="big" data-k="t:unlock_premium" data-if="!save"></div><div class="tags" data-if="save"><img class="tag-a" src="../shared/art/tag_red.webp" alt=""><img class="tag-b" src="../shared/art/tag_percent.webp" alt=""><b data-k="number" data-lines="1"></b></div><div data-if="!save"><img class="crown-art" src="../shared/art/crown_red.webp" alt=""></div><div class="center price"><span class="now" data-k="now"></span><span class="per" data-k="per"></span><span class="was" data-k="old" data-if="old"></span></div><p class="terms" data-k="offer_terms"></p>' }
+  ],
+  bottom: [
+    { type: 'timer', time: '0', look: 'tiles', margin: '12px 0 0' },
+    { type: 'html', html: '<div class="pad">' },
+    { type: 'group', cls: 'pad', blocks: [
+      { type: 'cta', arrow: 'none', height: 52, size: 18, gap: 12, radius: 26, motion: 'pulse', gradient: true },
+      { type: 'note', k: 'recurring' },
+      { type: 'legal' }
+    ] }
+  ],
+  popup: true
+});
+</script>
+</body>
+</html>

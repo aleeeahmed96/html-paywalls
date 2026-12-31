@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="paywall" content="api=1, width=360, height=720, style=popup, theme=light, background=#00000000">
+<title>Exit popup, one-time purchase 1: Offer card</title>
+<!-- The same sheet for a one-time product. vars.exit_action says what Exit does. -->
+<script src="../paywall.js" data-preview='{"plans": ["lifetime"], "query": {"once": 1, "plans": 1}}'></script>
+<script src="../shared/strings.js"></script>
+<script src="../shared/kit.js"></script>
+<link rel="stylesheet" href="../shared/effects.css">
+<link rel="stylesheet" href="../shared/kit.css">
+<style>
+@font-face { font-family: Jakarta; font-weight: 400 500; src: url(../shared/jakarta-regular.woff2); }
+@font-face { font-family: Jakarta; font-weight: 600; src: url(../shared/jakarta-semibold.woff2); }
+@font-face { font-family: Jakarta; font-weight: 700 800; src: url(../shared/jakarta-bold.woff2); }
+body, button { font-family: Jakarta, sans-serif; }
+body { background: transparent; text-align: center; }
+.pop .center { display: flex; justify-content: center; align-items: baseline; flex-wrap: wrap; }
+.now { font-weight: 800; white-space: nowrap; }
+.was { text-decoration: line-through; white-space: nowrap; }
+.pop img { width: auto; height: auto; }
+
+.pop { padding: 24px 18px 20px; } .btn { height: 50px; border-radius: 25px; font-size: 15px; font-weight: 700; } .btn.block { display: block; width: 100%; margin-top: 12px; background: var(--grey); color: var(--text); text-transform: uppercase; } .btn.green { background: #46ad4e; color: #fff; } .pair { display: flex; margin-top: 18px; } .pair .btn { flex: 1; margin: 0; min-width: 0; } .pair .btn + .btn { margin-inline-start: 12px; }
+.links { display: flex; justify-content: flex-end; margin-top: 10px; } .links .btn { height: 44px; padding: 0 12px; font-weight: 500; background: none; } .links .btn + .btn { color: #2f6bec; font-weight: 800; text-transform: uppercase; } .hd { font-size: 20px; font-weight: 700; } .sub { margin: 6px 0 0; font-size: 14px; color: var(--muted); line-height: 1.4; } .terms { font-size: 11.5px; color: var(--muted); line-height: 1.4; margin: 9px 6px 0; }
+.price { margin-top: 10px; } .now { font-size: 16px; } .per { font-size: 14px; font-weight: 700; margin-inline-start: 4px; } .was { color: var(--old); font-size: 14px; margin: 0 8px; }
+.pinky { margin-top: 14px; padding: 14px 10px; border-radius: 16px; background: linear-gradient(100deg, #fbdcdc, #e6d8f7); color: #2a2a33; } .pw-dark .pinky { background: linear-gradient(100deg, #55282c, #3b2c56); color: #fff; } .pinky small { font-size: 13px; } .pinky .big { font-size: 30px; font-weight: 800; color: #f8512f; line-height: 1.25; } .hd, .hd + .sub { text-align: start; }
+</style>
+</head>
+<body>
+<script>
+Kit({
+  light: { background: '#ffffff', text: '#16161a', muted: '#7d7d86', accent: '#ff9a3a', accent_end: '#ff3b6b', on_accent: '#ffffff', old: '#b4b4bb', grey: '#ececee' },
+  dark: { background: '#1c1c20', text: '#ffffff', muted: '#a4a4ad', accent: '#ff9a3a', accent_end: '#ff3b6b', on_accent: '#ffffff', old: '#b4b4bb', grey: '#303036' },
+  popup: 'bottom',
+  close_position: 'end',
+  top: [
+    { type: 'html', html: '<div class="hd" data-k="t:before_you_go"></div><p class="sub" data-k="terms"></p><div class="pinky"><small data-k="t:limited_offer"></small><p class="sub" data-k="t:sure_exit"></p><div class="center price"><span class="now" data-k="now"></span><span class="per" data-k="per"></span><span class="was" data-k="old" data-if="old"></span></div></div>' }
+  ],
+  bottom: [
+    { type: 'cta', arrow: 'none', height: 52, size: 17, gap: 12, radius: 26, motion: 'pulse', gradient: true, k: 't:go_premium' },
+    { type: 'group', cls: 'links', blocks: [
+      { type: 'button', action: 'close', key: 'cancel_btn', cls: '' },
+      { type: 'button', opt: 'exit_action', action: 'close', key: 'exit', cls: '' }
+    ] },
+    { type: 'legal' }
+  ],
+  x: false
+});
+</script>
+</body>
+</html>

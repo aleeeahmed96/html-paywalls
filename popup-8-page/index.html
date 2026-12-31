@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="paywall" content="api=1, width=360, height=720, style=popup, theme=light, background=#00000000">
+<title>Discount popup 8: Page</title>
+<!-- A page with a turned corner. -->
+<script src="../paywall.js" data-preview='{"plans": ["offer", "weekly"], "query": {"intro": 1, "trial": "0", "plans": 1}}'></script>
+<script src="../shared/strings.js"></script>
+<script src="../shared/kit.js"></script>
+<link rel="stylesheet" href="../shared/effects.css">
+<link rel="stylesheet" href="../shared/kit.css">
+<link rel="preload" as="image" href="../shared/art/page_card.webp">
+<style>
+@font-face { font-family: Jakarta; font-weight: 400 500; src: url(../shared/jakarta-regular.woff2); }
+@font-face { font-family: Jakarta; font-weight: 600; src: url(../shared/jakarta-semibold.woff2); }
+@font-face { font-family: Jakarta; font-weight: 700 800; src: url(../shared/jakarta-bold.woff2); }
+body, button { font-family: Jakarta, sans-serif; }
+body { background: transparent; text-align: center; }
+.pop .center { display: flex; justify-content: center; align-items: baseline; flex-wrap: wrap; }
+.now { font-weight: 800; white-space: nowrap; }
+.was { text-decoration: line-through; white-space: nowrap; }
+.pop img { width: auto; height: auto; }
+
+.pop { width: 300px; padding: 20px 0 20px; background: none; } .sheet { position: absolute; top: 0; left: 0; width: 100% !important; height: 100% !important; object-fit: fill; } .pw-dark .sheet { filter: invert(.88) hue-rotate(180deg); } .pop > *:not(.x):not(.note-bg):not(.stamp):not(.sheet):not(.rays):not(.bow) { position: relative; } .pop > .x, .pop > .sheet { position: absolute; }
+.doc { text-align: start; padding: 0 18px; height: 98px; } .doc strong { font-size: 26px; color: var(--text); } .doc i { display: block; width: 96px; height: 7px; margin-top: 5px; border-radius: 4px; background: #d8dde0; } .doc i:nth-of-type(2) { width: 124px; } .head { font-size: 24px; line-height: 1.3; font-weight: 800; text-transform: uppercase; padding: 0 12px; } .head em { color: #e8203a; }
+.price { margin-top: 28px; } .was { font-size: 15px; margin-inline-end: 8px; } .now { font-size: 18px; } .per { font-size: 15px; } .dark-chip { display: inline-block; margin: 14px 10px 0; padding: 9px 16px; border-radius: 20px; background: #35373c; color: #fff; font-size: 12.5px; font-weight: 600; } .terms { font-size: 11.5px; margin: 12px 22px 0; color: var(--muted); line-height: 1.4; } .pad { padding: 0 14px; }
+</style>
+</head>
+<body>
+<script>
+Kit({
+  light: { accent: '#e8203a', on_accent: '#ffffff', background: '#ffffff', text: '#16161a', muted: '#75757e', old: '#f05a5a' },
+  dark: { accent: '#e8203a', on_accent: '#ffffff', background: '#1b1b1f', text: '#ffffff', muted: '#a2a2aa', old: '#ff7b7b' },
+  close_circle: true,
+  close_circle_color: '#b9bcc2',
+  close_color: '#fff',
+  top: [
+    { type: 'html', html: '<img class="sheet" src="../shared/art/page_card.webp" alt=""><div class="doc"><strong>PDF</strong><i></i><i></i><i></i></div><div class="head" data-if="save"><span data-k="t:extra"></span> <em data-k="percent"></em><br><span data-k="t:discount_word"></span></div><div class="head" data-k="t:unlock_premium" data-if="!save"></div><div class="center price"><span class="was" data-k="old" data-if="old"></span><span class="now" data-k="now"></span><span class="per" data-k="slash"></span></div><div class="dark-chip" data-if="save"><span data-k="t:exit_tag"></span> 🎉</div><p class="terms" data-k="offer_terms"></p>' },
+    { type: 'timer', time: '0', look: 'tiles', margin: '12px 0 0' }
+  ],
+  bottom: [
+    { type: 'group', cls: 'pad', blocks: [
+      { type: 'cta', arrow: 'none', height: 48, size: 17, gap: 12, radius: 24, motion: 'pulse' },
+      { type: 'note', k: 'recurring' },
+      { type: 'legal' }
+    ] }
+  ],
+  popup: true
+});
+</script>
+</body>
+</html>

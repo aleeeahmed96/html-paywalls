@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="paywall" content="api=1, width=360, height=720, style=popup, theme=dark, background=#00000000">
+<title>Seasonal popup 102: New Year</title>
+<!-- A navy ticket with fireworks and golden figures. -->
+<script src="../paywall.js" data-preview='{"plans": ["offer", "weekly"], "query": {"intro": 1, "trial": "0", "plans": 1}}'></script>
+<script src="../shared/strings.js"></script>
+<script src="../shared/kit.js"></script>
+<script src="../shared/season.js"></script>
+<link rel="stylesheet" href="../shared/effects.css">
+<link rel="stylesheet" href="../shared/kit.css">
+<link rel="stylesheet" href="../shared/season.css">
+<style>
+@font-face { font-family: Jakarta; font-weight: 400 500; src: url(../shared/jakarta-regular.woff2); }
+@font-face { font-family: Jakarta; font-weight: 600; src: url(../shared/jakarta-semibold.woff2); }
+@font-face { font-family: Jakarta; font-weight: 700 800; src: url(../shared/jakarta-bold.woff2); }
+body, button { font-family: Jakarta, sans-serif; }
+body { background: transparent; text-align: center; }
+.pop .center { display: flex; justify-content: center; align-items: baseline; flex-wrap: wrap; }
+.now { font-weight: 800; white-space: nowrap; }
+.was { text-decoration: line-through; white-space: nowrap; }
+.pop img { width: auto; height: auto; }
+body, button { font-family: sans-serif; }
+
+.pop { width: 320px; overflow: hidden; padding-bottom: 18px; } .pop.over { overflow: visible; }
+.title-line { font-weight: 800; } .headline { font-size: 18px; font-weight: 700; line-height: 1.3; padding: 0 18px; position: relative; }
+.deal { position: relative; margin-top: 14px; } .was { font-size: 14px; color: var(--muted); } .now { font-size: 21px; } .per { font-weight: 700; font-size: 13px; } .terms { margin: 6px 22px 0; font-size: 10.5px; line-height: 1.4; color: var(--muted); }
+.pad { padding: 0 18px; position: relative; } .timer { position: relative; } .timer .box { min-width: 34px; padding: 6px; border-radius: 8px; background: var(--tile, rgba(127, 127, 127, .16)); font-weight: 800; font-size: 17px; } .timer .colon { margin: 6px 5px 0; }
+.cta.lit { box-shadow: 0 8px 18px -8px var(--accent); } .cta { padding: 0 18px; }
+
+.pop { background: linear-gradient(#0b1a45, #173a80); padding-top: 18px; } .fw { position: absolute; top: 0; left: 0; width: 100%; } .title-line { position: relative; font-size: 22px; padding: 0 50px; } .sub { position: relative; font-size: 14px; margin-top: 3px; } .percent, .no-pct { margin: 22px 0 0; } .no-pct { font-size: 28px; font-weight: 800; color: #f9de84; padding: 0 20px; }
+.cut { position: relative; height: 26px; margin: 40px 0 0; border-radius: 0; background: linear-gradient(90deg, rgba(255, 255, 255, .5) 50%, transparent 50%) 24px 50% / 10px 1.5px repeat-x; background-clip: content-box; padding: 0 24px; } .cut::before, .cut::after { content: ""; position: absolute; top: 0; width: 26px; height: 26px; border-radius: 50%; background: #0a0d18; } .cut::before { left: -14px; } .cut::after { right: -14px; } .pw-dark .cta .fx { background: none; }
+</style>
+</head>
+<body>
+<script>
+Kit({
+  close_circle: true,
+  dark: { background: '#0b1a45', text: '#ffffff', muted: '#a9b6d8', accent: '#ffffff', accent_end: '#ffffff', on_accent: '#0b1a45' },
+  close_circle_color: '#26365f',
+  close_color: '#fff',
+  top: [
+    { type: 'scene', kind: 'fireworks', count: 4, colors: '#f9de84 #ffffff' },
+    { type: 'html', html: '<svg class="fw" viewBox="0 0 320 210"><g transform="translate(24 76)" stroke="#f9de84" stroke-width="1.6" stroke-linecap="round" opacity=".75"><path d="M0 -11.7V-26" transform="rotate(0)"/><path d="M0 -11.7V-26" transform="rotate(30)"/><path d="M0 -11.7V-26" transform="rotate(60)"/><path d="M0 -11.7V-26" transform="rotate(90)"/><path d="M0 -11.7V-26" transform="rotate(120)"/><path d="M0 -11.7V-26" transform="rotate(150)"/><path d="M0 -11.7V-26" transform="rotate(180)"/><path d="M0 -11.7V-26" transform="rotate(210)"/><path d="M0 -11.7V-26" transform="rotate(240)"/><path d="M0 -11.7V-26" transform="rotate(270)"/><path d="M0 -11.7V-26" transform="rotate(300)"/><path d="M0 -11.7V-26" transform="rotate(330)"/></g><g transform="translate(296 34)" stroke="#f9de84" stroke-width="1.6" stroke-linecap="round" opacity=".75"><path d="M0 -12.6V-28" transform="rotate(0)"/><path d="M0 -12.6V-28" transform="rotate(30)"/><path d="M0 -12.6V-28" transform="rotate(60)"/><path d="M0 -12.6V-28" transform="rotate(90)"/><path d="M0 -12.6V-28" transform="rotate(120)"/><path d="M0 -12.6V-28" transform="rotate(150)"/><path d="M0 -12.6V-28" transform="rotate(180)"/><path d="M0 -12.6V-28" transform="rotate(210)"/><path d="M0 -12.6V-28" transform="rotate(240)"/><path d="M0 -12.6V-28" transform="rotate(270)"/><path d="M0 -12.6V-28" transform="rotate(300)"/><path d="M0 -12.6V-28" transform="rotate(330)"/></g><g transform="translate(290 150)" stroke="#f9de84" stroke-width="1.6" stroke-linecap="round" opacity=".75"><path d="M0 -9.9V-22" transform="rotate(0)"/><path d="M0 -9.9V-22" transform="rotate(30)"/><path d="M0 -9.9V-22" transform="rotate(60)"/><path d="M0 -9.9V-22" transform="rotate(90)"/><path d="M0 -9.9V-22" transform="rotate(120)"/><path d="M0 -9.9V-22" transform="rotate(150)"/><path d="M0 -9.9V-22" transform="rotate(180)"/><path d="M0 -9.9V-22" transform="rotate(210)"/><path d="M0 -9.9V-22" transform="rotate(240)"/><path d="M0 -9.9V-22" transform="rotate(270)"/><path d="M0 -9.9V-22" transform="rotate(300)"/><path d="M0 -9.9V-22" transform="rotate(330)"/></g><g transform="translate(34 186)" stroke="#f9de84" stroke-width="1.6" stroke-linecap="round" opacity=".75"><path d="M0 -7.2V-16" transform="rotate(0)"/><path d="M0 -7.2V-16" transform="rotate(30)"/><path d="M0 -7.2V-16" transform="rotate(60)"/><path d="M0 -7.2V-16" transform="rotate(90)"/><path d="M0 -7.2V-16" transform="rotate(120)"/><path d="M0 -7.2V-16" transform="rotate(150)"/><path d="M0 -7.2V-16" transform="rotate(180)"/><path d="M0 -7.2V-16" transform="rotate(210)"/><path d="M0 -7.2V-16" transform="rotate(240)"/><path d="M0 -7.2V-16" transform="rotate(270)"/><path d="M0 -7.2V-16" transform="rotate(300)"/><path d="M0 -7.2V-16" transform="rotate(330)"/></g></svg><div class="title-line"><span data-k="t:seasonal_new_year_title"></span></div><div class="sub" data-k="t:seasonal_new_year_subtitle"></div>' },
+    { type: 'percent', look: 'gold', size: 80 },
+    { type: 'html', html: '<div class="cut"></div>' },
+    { type: 'html', html: '<div class="deal"><div class="was" data-if="old" data-k="old"></div><div class="center"><span class="now" data-k="now"></span>&nbsp;<span class="per" data-k="per"></span></div><p class="terms" data-k="offer_terms"></p></div>' }
+  ],
+  bottom: [
+    { type: 'timer', time: '0', look: 'tiles', margin: '12px 0 0' },
+    { type: 'group', cls: 'pad', blocks: [
+      { type: 'cta', arrow: 'none', height: 52, size: 16.5, gap: 12, radius: 26, motion: 'shimmer', gradient: true, lit: true, weight: 800, k: 'unlock_off' },
+      { type: 'legal' }
+    ] }
+  ],
+  popup: true
+});
+</script>
+</body>
+</html>

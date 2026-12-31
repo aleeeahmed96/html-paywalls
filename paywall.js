@@ -237,19 +237,19 @@
     return boot.actions[name] || name;
   }
 
-  function select(id) {
+  function select(id, how) {
     var p = plan(id);
     if (!p || p.id === selected || state.buying) return;
     selected = p.id;
     draw();
-    send({ type: 'plan', plan: p.id });
+    send({ type: 'plan', plan: p.id, how: how || 'select' });
   }
 
   /** What `data-action` does; scripts can call it too. */
   function act(action) {
     var verb = action.split(':')[0], rest = action.slice(verb.length + 1);
     if (verb === 'select') return select(rest);
-    if (verb === 'switch') { var two = rest.split('|'); return select(isSelected(two[0]) ? two[1] : two[0]); }
+    if (verb === 'switch') { var two = rest.split('|'); return select(isSelected(two[0]) ? two[1] : two[0], 'switch'); }
     if (verb === 'event') return emit(rest, api);
     if (verb === 'close' && !closable && !window.Paywall._force) return;
     if (verb === 'buy' && (state.buying || !flags().ready) && !rest) { if (!flags().ready) send({ type: 'action', action: 'retry' }); return; }
@@ -382,7 +382,7 @@
     setTimeout(ready, 600);
   });
 
-  // ---- a desktop browser: ?lang=ar&theme=dark&trial=0&intro=1&once=1&plans=1&state=loading|failed|offline&close=3000
+  // ---- a desktop browser: ?lang=ar&theme=dark&trial=0&intro=1&once=1&plans=1&state=loading|failed|offline&close=3000&vars={...}&data={...}&texts={...}
 
   function preview() {
     var q = {};
@@ -390,17 +390,23 @@
     var config = {};
     var block = document.querySelector('script[src$="paywall.js"]');
     try { config = JSON.parse((block && block.getAttribute('data-preview')) || '{}'); } catch (e) { console.error(e); }
+    for (var k in config.query) if (q[k] == null) q[k] = config.query[k];
+    // The guide passes Remote Config's JSON in the address: vars, data and texts.
+    ['vars', 'data', 'texts'].forEach(function (k) { if (q[k]) try { config[k] = Object.assign({}, config[k], JSON.parse(q[k])); } catch (e) { console.error(e); } });
+    var meta = {};
+    each(((document.querySelector('meta[name=paywall]') || {}).content || '').split(','), function (p) { var kv = p.split('='); meta[kv[0].trim()] = (kv[1] || '').trim(); });
+    if (q.theme) meta.theme = q.theme;
     var ids = config.plans || ['weekly', 'annual'];
     function sample(id, unit, price, perDay, perWeek, trial, save) {
       var p = { id: id, available: true, subscription: true, isDefault: id === ids[0], price: 'Rs ' + price, zero: 'Rs 0.00', unit: unit, count: 1, periodText: '1 ' + unit, perDay: 'Rs ' + perDay, perWeek: 'Rs ' + perWeek, save: save };
-      if (q.intro) { p.introPrice = 'Rs 50.00'; p.introUnit = unit; p.introText = '1 ' + unit; p.introCycles = 2; p.introTotal = '2 ' + unit + 's'; p.introSave = 50; }
-      if (q.once && p.isDefault) { p.subscription = false; ['unit', 'count', 'periodText', 'perDay', 'perWeek'].forEach(function (k) { delete p[k]; }); trial = false; }
+      if (+q.intro) { p.introPrice = 'Rs 50.00'; p.introUnit = unit; p.introText = '1 ' + unit; p.introCycles = 2; p.introTotal = '2 ' + unit + 's'; p.introSave = 50; }
+      if (+q.once && p.isDefault) { p.subscription = false; ['unit', 'count', 'periodText', 'perDay', 'perWeek'].forEach(function (k) { delete p[k]; }); trial = false; }
       if (trial) { p.trialDays = 3; p.trialText = '3 days'; p.trialEnds = new Date(Date.now() + 3 * 864e5).toLocaleDateString('en', { month: 'long', day: 'numeric', year: 'numeric' }); }
       return p;
     }
     return {
-      api: 1, placement: 'preview', lang: q.lang || 'en', dark: q.theme === 'dark', app: 'PDF Reader',
-      design: { w: 360, h: 640, min: 0.85, max: 1.6 }, actions: config.actions || {}, texts: {}, vars: config.vars || {}, data: config.data || {},
+      api: 1, placement: 'preview', lang: q.lang || 'en', dark: meta.theme === 'dark', app: 'PDF Reader',
+      design: { w: +meta.width || 360, h: +meta.height || 640, min: 0.85, max: 1.6 }, actions: config.actions || {}, texts: config.texts || {}, vars: config.vars || {}, data: config.data || {},
       state: {
         plans: /loading|failed|offline/.test(q.state) ? ids.map(function (id, i) { return { id: id, isDefault: !i }; }) : [sample(ids[0], 'week', '1,200.00', '171.43', '1,200.00', q.trial !== '0', 0), sample(ids[1], 'year', '9,900.00', '27.12', '189.86', false, 84)].slice(0, +q.plans || 2),
         prices: q.state === 'failed' || q.state === 'offline' ? 'failed' : q.state === 'loading' ? 'loading' : 'ready', offline: q.state === 'offline', buying: false, shown: false, closeDelay: +q.close || 0,

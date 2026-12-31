@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="paywall" content="api=1, width=360, height=720, theme=dark, background=#0c1225">
+<title>Layout 7, option 4: Story</title>
+<!-- Full stories with bars on top over a sheet with a plan switch. -->
+<script src="../paywall.js" data-preview='{"data": {"downloads": "10M+"}}'></script>
+<script src="../shared/strings.js"></script>
+<script src="../shared/lottie_light.min.js"></script>
+<script src="../shared/kit.js"></script>
+<link rel="stylesheet" href="../shared/effects.css">
+<link rel="stylesheet" href="../shared/kit.css">
+<style>
+.foot.sheet { border-radius: 28px 28px 0 0; border: 1px solid var(--sheet_line); border-bottom: 0; }
+.x { top: calc(var(--safe-top) + 16px); }
+.foot .toggle { border-radius: 12px; font-weight: 600; }
+.segments .plan { min-height: 36px; }
+.segments .tag { text-transform: uppercase; font-size: 11px; }
+.due .tag { color: #fff; }
+.crowd { display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 600; }
+.faces { flex: none; display: flex; margin-inline-end: 10px; }
+.faces i { width: 25px; height: 25px; margin-inline-start: -5px; border-radius: 50%; border: 2px solid var(--background); background: #f97373; }
+.faces i:nth-child(2) { background: #a78cfb; } .faces i:nth-child(3) { background: #5a9dfd; } .faces i:nth-child(4) { background: #34d499; }
+</style>
+</head>
+<body>
+<script>
+Kit({
+  sheet: true,
+  dark: { background: '#0c1225', text: '#ffffff', muted: '#a4aac0', accent: '#2f6ef1', surface: '#151d46', border: '#1e2645', sheet: '#0f172f', sheet_line: '#1e2645', track: '#151d42', track_line: '#263062', toggle: '#151d46', toggle_line: '#2f6ef1', badge: '#f8c024', badge_text: '#17130a', trial_badge: '#2ecd70', selected: '#2f6ef1', check: '#2f6ef1' },
+  light: { background: '#f4f7ff', text: '#10172c', muted: '#66708a', accent: '#2f6ef1', surface: '#ffffff', border: '#dfe5f5', sheet: '#ffffff', sheet_line: '#e4e9f7', track: '#e9eefb', track_line: '#d5def5', toggle: '#eef3ff', toggle_line: '#2f6ef1', badge: '#f8c024', badge_text: '#17130a', trial_badge: '#1fa95a', selected: '#2f6ef1' },
+  top: [
+    { type: 'slider', dots: 'bars', weight: 1, height: 230, titles: true, title_size: 24 },
+    { type: 'space', dp: 12 },
+    { type: 'html', html: '<div class="crowd"><span class="faces"><i></i><i></i><i></i><i></i></span><span data-k="t:trusted" data-lines="1"></span></div>' },
+    { type: 'space', dp: 16 }
+  ],
+  bottom: [
+    { type: 'space', dp: 18 },
+    { type: 'plans', kind: 'switch', due: false, margin: '0 24px 14px' },
+    { type: 'today', height: 52 },
+    { type: 'space', dp: 14 },
+    { type: 'due', due_kind: 'today' },
+    { type: 'cta', height: 66, radius: 33 },
+    { type: 'note' },
+    { type: 'legal' }
+  ]
+});
+</script>
+</body>
+</html>

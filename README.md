@@ -9,6 +9,8 @@ Web pages that our apps show as premium screens. Each folder is one page. An app
 | `exit-offer/` | Popup for a discount |
 | `remove-ads/` | Popup for a one-time purchase |
 
+**[See all 85 newer designs, with pictures, every setting and the JSON for each look](DESIGNS.md)**
+
 `shared/` and `paywall.js` are used by all pages. The apps bring their own `paywall.js`; the one here is for opening a page in a browser.
 
 ## Change a page

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="paywall" content="api=1, width=360, height=720, theme=dark, background=#020723">
+<title>Layout 7, option 5: Timeline</title>
+<!-- The three steps of a trial. plan_selector: toggle, switch or list. -->
+<script src="../paywall.js"></script>
+<script src="../shared/strings.js"></script>
+<script src="../shared/lottie_light.min.js"></script>
+<script src="../shared/kit.js"></script>
+<link rel="stylesheet" href="../shared/effects.css">
+<link rel="stylesheet" href="../shared/kit.css">
+<style>
+:root { --side: 24px; }
+.glow { height: 330px; bottom: auto; background: radial-gradient(ellipse at 50% 0, var(--glow), transparent 72%); }
+.segments, .segments .plan { border-radius: 14px; }
+</style>
+</head>
+<body>
+<script>
+Kit({
+  dark: { background: '#020723', glow: '#1b2b6b', text: '#ffffff', muted: '#8f96ad', accent: '#1759ff', surface: '#1b1d2c', border: '#2b2e43', toggle: '#1b1d2c', badge: '#4caf50', trial_badge: '#4caf50', selected: '#1759ff', row: '#141833', row_on: '#121c45', track: '#1b1d2c', step: '#1b1d2c', step_line: '#2b2e43', step_title: '#5d8bff', steps: '#4a7bff' },
+  light: { background: '#ffffff', glow: '#dfe8ff', text: '#10142a', muted: '#6c728a', accent: '#1759ff', surface: '#f3f5fb', border: '#e2e6f2', badge: '#2e9d45', trial_badge: '#2e9d45', selected: '#1759ff', step: '#eef1fa', steps: '#1759ff', step_title: '#1759ff' },
+  top: [
+    { type: 'space', dp: 40 },
+    { type: 'hero', weight: 1, max: 190, height: 130 },
+    { type: 'space', dp: 10 },
+    { type: 'title', size: 25 },
+    { type: 'price', kind: 'trial_then', size: 13, margin: '8px 10px 0' },
+    { type: 'space', dp: 20 },
+    { type: 'steps', margin: '0 8px' },
+    { type: 'space', dp: 14 },
+    { type: 'plans', kind: 'toggle', height: 56, radius: 14, due_kind: 'year', due_margin: '14px 0 0' },
+    { type: 'space', dp: 2 }
+  ],
+  bottom: [
+    { type: 'cta', height: 66, radius: 33 },
+    { type: 'legal' }
+  ]
+});
+</script>
+</body>
+</html>

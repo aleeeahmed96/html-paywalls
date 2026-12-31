@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="paywall" content="api=1, width=360, height=720, style=popup, theme=light, background=#00000000">
+<title>Rating sheet 1: Loving the experience?</title>
+<!-- Outlined stars with a hint at the fifth. A star and Rate us send custom:rate_1 to custom:rate_5 to the app (vars.rate_action). -->
+<script src="../paywall.js" data-preview='{"plans": ["offer", "weekly"], "query": {"intro": 1, "trial": "0", "plans": 1}}'></script>
+<script src="../shared/strings.js"></script>
+<script src="../shared/kit.js"></script>
+<link rel="stylesheet" href="../shared/effects.css">
+<link rel="stylesheet" href="../shared/kit.css">
+<style>
+@font-face { font-family: Jakarta; font-weight: 400 500; src: url(../shared/jakarta-regular.woff2); }
+@font-face { font-family: Jakarta; font-weight: 600; src: url(../shared/jakarta-semibold.woff2); }
+@font-face { font-family: Jakarta; font-weight: 700 800; src: url(../shared/jakarta-bold.woff2); }
+body, button { font-family: Jakarta, sans-serif; }
+body { background: transparent; text-align: center; }
+.pop .center { display: flex; justify-content: center; align-items: baseline; flex-wrap: wrap; }
+.now { font-weight: 800; white-space: nowrap; }
+.was { text-decoration: line-through; white-space: nowrap; }
+.pop img { width: auto; height: auto; }
+body, button { font-family: sans-serif; }
+
+.pop { padding: 24px 18px 20px; } .btn { height: 50px; border-radius: 25px; font-size: 15px; font-weight: 700; } .btn.block { display: block; width: 100%; margin-top: 12px; background: var(--grey); color: var(--text); text-transform: uppercase; } .btn.green { background: #46ad4e; color: #fff; } .pair { display: flex; margin-top: 18px; } .pair .btn { flex: 1; margin: 0; min-width: 0; } .pair .btn + .btn { margin-inline-start: 12px; }
+.links { display: flex; justify-content: flex-end; margin-top: 10px; } .links .btn { height: 44px; padding: 0 12px; font-weight: 500; background: none; } .links .btn + .btn { color: #2f6bec; font-weight: 800; text-transform: uppercase; } .hd { font-size: 20px; font-weight: 700; } .sub { margin: 6px 0 0; font-size: 14px; color: var(--muted); line-height: 1.4; } .terms { font-size: 11.5px; color: var(--muted); line-height: 1.4; margin: 9px 6px 0; }
+.price { margin-top: 10px; } .now { font-size: 16px; } .per { font-size: 14px; font-weight: 700; margin-inline-start: 4px; } .was { color: var(--old); font-size: 14px; margin: 0 8px; }
+.stars { display: flex; justify-content: center; margin: 16px 0 6px; } .stars button { width: 52px; height: 48px; padding: 6px; } .stars svg { width: 34px; height: 34px; fill: none; stroke: #c3c3ca; stroke-width: 1.4; stroke-linejoin: round; } .stars .on svg { fill: #ffc531; stroke: #f0a800; } .pop .rate { display: none; } .pop.rated .rate { display: block; } .pop.rated .ask { display: none; }.hd { text-align: start; } .hint { display: flex; justify-content: flex-end; align-items: center; padding-inline-end: 34px; color: var(--accent); font-size: 13px; font-weight: 700; } .hint svg { width: 30px; margin-inline-start: 6px; } .stars button:last-child svg { stroke: #f0a800; } .btn.block { text-transform: none; font-size: 17px; background: none; border: 1.5px solid var(--accent); color: var(--accent); } .btn.block.solid, .btn.rate { background: var(--accent); color: #fff; }
+</style>
+</head>
+<body>
+<script>
+Kit({
+  light: { accent: '#2fb5a6', on_accent: '#ffffff', background: '#ffffff', text: '#16161a', muted: '#a3a3ab' },
+  dark: { accent: '#2fb5a6', on_accent: '#ffffff', background: '#1c1c20', text: '#ffffff', muted: '#a4a4ad' },
+  popup: 'bottom',
+  x: false,
+  top: [
+    { type: 'html', html: '<div class="hd" data-k="t:qr_rate_loving"></div><div class="stars"><button data-star="1" aria-label="1"><svg viewBox="0 0 24 24"><path d="M12 2.6l2.9 6 6.500.9-4.700 4.600 1.100 6.500L12 17.500l-5.800 3.100 1.100-6.500L2.600 9.500l6.500-.9z"/></svg></button><button data-star="2" aria-label="2"><svg viewBox="0 0 24 24"><path d="M12 2.6l2.9 6 6.500.9-4.700 4.600 1.100 6.500L12 17.500l-5.800 3.100 1.100-6.500L2.600 9.500l6.500-.9z"/></svg></button><button data-star="3" aria-label="3"><svg viewBox="0 0 24 24"><path d="M12 2.6l2.9 6 6.500.9-4.700 4.600 1.100 6.500L12 17.500l-5.800 3.100 1.100-6.500L2.600 9.500l6.500-.9z"/></svg></button><button data-star="4" aria-label="4"><svg viewBox="0 0 24 24"><path d="M12 2.6l2.9 6 6.500.9-4.700 4.600 1.100 6.500L12 17.500l-5.800 3.100 1.100-6.500L2.600 9.500l6.500-.9z"/></svg></button><button data-star="5" aria-label="5"><svg viewBox="0 0 24 24"><path d="M12 2.6l2.9 6 6.500.9-4.700 4.600 1.100 6.500L12 17.500l-5.800 3.100 1.100-6.500L2.600 9.500l6.500-.9z"/></svg></button></div><div class="hint"><span data-k="t:qr_rate_best"></span><svg viewBox="0 0 30 20"><path d="M2 17c14 1 22-4 23-14M21 7l4-5 4 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div>' }
+  ],
+  bottom: [
+    { type: 'group', cls: 'pair ask', blocks: [
+      { type: 'button', opt: 'exit_action', action: 'close', key: 'exit', cls: 'block' },
+      { type: 'button', action: 'close', key: 'cancel_btn', cls: 'block solid' }
+    ] },
+    { type: 'button', action: 'none', key: 'rating_rate_us', cls: 'block rate' }
+  ],
+  start: function (page, kit) {
+    var go = page.querySelector('.rate'), stars = page.querySelectorAll('[data-star]');
+    kit.each(stars, function (s) {
+      s.addEventListener('click', function () {
+        var n = +s.getAttribute('data-star');
+        kit.each(stars, function (o, i) { o.classList[i < n ? 'add' : 'remove']('on'); });
+        go.setAttribute('data-action', kit.opt('rate_action', 'custom:rate_') + n);
+        page.querySelector('.pop').classList.add('rated');
+      });
+    });
+  }
+});
+</script>
+</body>
+</html>

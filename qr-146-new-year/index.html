@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="paywall" content="api=1, width=360, height=720, style=popup, theme=light, background=#00000000">
+<title>QR popup 146: New Year</title>
+<!-- vars.tap_exit adds a Tap to Exit button, so the same page is the exit popup. -->
+<script src="../paywall.js" data-preview='{"plans": ["offer", "weekly"], "query": {"intro": 1, "trial": "0", "plans": 1}}'></script>
+<script src="../shared/strings.js"></script>
+<script src="../shared/kit.js"></script>
+<link rel="stylesheet" href="../shared/effects.css">
+<link rel="stylesheet" href="../shared/kit.css">
+<style>
+@font-face { font-family: Jakarta; font-weight: 400 500; src: url(../shared/jakarta-regular.woff2); }
+@font-face { font-family: Jakarta; font-weight: 600; src: url(../shared/jakarta-semibold.woff2); }
+@font-face { font-family: Jakarta; font-weight: 700 800; src: url(../shared/jakarta-bold.woff2); }
+body, button { font-family: Jakarta, sans-serif; }
+body { background: transparent; text-align: center; }
+.pop .center { display: flex; justify-content: center; align-items: baseline; flex-wrap: wrap; }
+.now { font-weight: 800; white-space: nowrap; }
+.was { text-decoration: line-through; white-space: nowrap; }
+.pop img { width: auto; height: auto; }
+body, button { font-family: sans-serif; }
+
+.pop { width: 312px; overflow: hidden; padding-bottom: 16px; } .qhero { position: relative; height: 158px; display: flex; align-items: center; justify-content: center; } .corner-rib { position: absolute; right: -44px; top: 22px; width: 170px; padding: 6px 0; transform: rotate(45deg); background: linear-gradient(90deg, #1f9d5b, #0f7c42); color: #fff; font-size: 15px; font-weight: 800; z-index: 1; } .corner-rib.gold { background: linear-gradient(90deg, #e3a32a, #c07d10); }
+.word { font-weight: 900; line-height: 1; text-transform: uppercase; transform: rotate(-4deg); } .line-p { display: flex; justify-content: center; align-items: baseline; flex-wrap: wrap; margin-top: 14px; font-size: 13px; } .was { color: var(--muted); } .now { font-size: 17px; } .per { color: var(--muted); font-size: 11px; margin-inline-start: 5px; } .slash { margin: 0 5px; color: var(--muted); }
+.timer .box { min-width: 28px; padding: 6px 0; margin: 0 3px; border: 1px solid rgba(47, 181, 166, .45); border-radius: 7px; font-size: 18px; font-weight: 800; color: var(--text); background: none; } .timer .colon { margin: 5px 2px 0; } .pad { padding: 0 16px; } .terms { margin: 9px 16px 0; font-size: 10px; line-height: 1.45; color: var(--muted); } .btn.quiet, .tap-exit { margin-top: 10px; font-size: 14px; color: var(--muted); }
+.qhero { background: linear-gradient(#e9eeff, transparent); } .pw-dark .qhero { background: linear-gradient(#22264a, transparent); } .yr { font-size: 74px; font-weight: 900; font-style: italic; letter-spacing: -.02em; transform: rotate(-5deg); margin-top: -26px; padding: 0 10px; background: linear-gradient(90deg, #2b7bff, #8a4bf5 55%, #ff5fc4); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(3px 4px 0 #2a2470); } .flag { position: absolute; left: 46px; right: 46px; bottom: 16px; padding: 8px 10px; background: linear-gradient(90deg, #8a3cf5, #5a1fd0); color: #fff; font-size: 18px; font-weight: 800; text-transform: uppercase; transform: rotate(-3deg); }
+</style>
+</head>
+<body>
+<script>
+Kit({
+  light: { accent: '#2fb5a6', on_accent: '#ffffff', background: '#fffcf5', text: '#16161a', muted: '#a3a3ab' },
+  dark: { accent: '#2fb5a6', on_accent: '#ffffff', background: '#1c2023', text: '#ffffff', muted: '#8f979c' },
+  top: [
+    { type: 'html', html: '<div class="qhero"><div class="yr" data-k="year"></div><div class="flag" data-k="t:new_year_sale" data-lines="1"></div></div><div class="corner-rib " data-k="off" data-if="save"></div>' },
+    { type: 'timer', time: '05:00', look: 'tiles', digits: true, margin: '10px 0 0' },
+    { type: 'html', html: '<div class="line-p"><span class="was" data-k="old" data-if="old"></span><span class="slash" data-if="old">/</span><span class="now" data-k="now"></span><span class="per" data-k="per"></span></div>' }
+  ],
+  close_position: 'start',
+  close_color: '#8f8f98',
+  bottom: [
+    { type: 'group', cls: 'pad', blocks: [
+      { type: 'cta', arrow: 'chevron', height: 52, size: 18, gap: 12, radius: 26, motion: 'shimmer', k: 't:grab' }
+    ] },
+    { type: 'html', html: '<p class="terms"><span data-k="offer_terms"></span><br><span data-k="recurring" data-if="subscription"></span></p>' },
+    { type: 'exit', opt: 'tap_exit' },
+    { type: 'legal' }
+  ],
+  popup: true
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="paywall" content="api=1, width=360, height=720, theme=dark, background=#000000">
+<title>Layout 7, option 2: Chat</title>
+<!-- Black with a green glow. -->
+<script src="../paywall.js"></script>
+<script src="../shared/strings.js"></script>
+<script src="../shared/lottie_light.min.js"></script>
+<script src="../shared/kit.js"></script>
+<link rel="stylesheet" href="../shared/effects.css">
+<link rel="stylesheet" href="../shared/kit.css">
+<style>
+.glow { height: 210px; bottom: auto; background: radial-gradient(ellipse at 50% 0, var(--glow), transparent 72%); }
+</style>
+</head>
+<body>
+<script>
+Kit({
+  dark: { background: '#000000', glow: '#11382a', text: '#ffffff', muted: '#8e8e93', accent: '#0eb481', on_accent: '#ffffff', surface: '#1d1d1f', border: '#333336', card_line: '#1d1d1f', toggle: '#032119', toggle_line: '#1f8366', badge: '#ffffff', badge_text: '#0b0b0c', trial_badge: '#ffffff', selected: '#0eb481', sub: '#b0b0b6' },
+  light: { background: '#ffffff', glow: '#dbf6eb', text: '#111111', muted: '#77777d', accent: '#0eb481', surface: '#f4f5f6', border: '#e5e6e8', toggle: '#eafaf4', toggle_line: '#0eb481', badge: '#0b7f5a', trial_badge: '#0b7f5a', selected: '#0eb481' },
+  top: [
+    { type: 'space', dp: 58 },
+    { type: 'title', size: 26 },
+    { type: 'text', key: 'f_ads_sub', size: 16, margin: '8px 14px 0', color: 'var(--text)' },
+    { type: 'space', dp: 6 },
+    { type: 'hero', weight: 1, max: 260, height: 180 },
+    { type: 'space', dp: 10 },
+    { type: 'card', radius: 16 },
+    { type: 'space', dp: 12 },
+    { type: 'toggle', height: 63, radius: 32 },
+    { type: 'space', dp: 16 },
+    { type: 'due', due_kind: 'week' }
+  ],
+  bottom: [
+    { type: 'cta', height: 78, radius: 39 },
+    { type: 'legal' }
+  ]
+});
+</script>
+</body>
+</html>
