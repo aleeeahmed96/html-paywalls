@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="paywall" content="api=1, style=inline, width=360, height=120, theme=app, max-scale=1.3">
+<title>Seasonal banner 101: Christmas</title>
+<!-- A clock over the button; without a clock ("timer": "0") only the button. All settings: ../DESIGNS.md -->
+<link rel="stylesheet" href="../shared/inline.css">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../shared/jakarta-bold.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../shared/jakarta-regular.woff2">
+<style>
+.sc { position: absolute; top: 0; left: 0; width: 100%; height: 100%; } .pw-rtl .sc { transform: scaleX(-1); } .tt { font-size: 16px; font-weight: 800; } .nt { font-size: 9.5px; }
+.burst { transform: scale(.7); opacity: .5; animation: burst 2.1s ease-out infinite; } @keyframes burst { from { transform: scale(.15); opacity: 1; } to { transform: scale(1); opacity: 0; } } .blink { animation: blink 1.6s ease-in-out infinite; } @keyframes blink { 50% { opacity: .35; } } .clock { padding-top: 26px; }
+</style>
+</head>
+<body>
+<script src="../paywall.js" data-preview='{"plans": ["offer", "weekly"], "query": {"intro": 1, "trial": "0", "plans": 1}}'></script>
+<script src="../shared/strings.js"></script>
+<script src="../shared/kit.js"></script>
+<script src="../shared/inline.js"></script>
+<script>
+Banner({
+  look: 'clock',
+  cls: 'jak ',
+  time: '18:26:00',
+  scene: '<svg class="sc" style="height:34px" viewBox="0 0 330 34" preserveAspectRatio="none"><path d="M0 4q40 22 82 8t82 3 82 0 84-8" fill="none" stroke="#3b4a5a" stroke-width="1"/><circle class="blink" style="animation-delay:-0.0s" cx="20" cy="14" r="3.4" fill="#ff5a5a"/><circle class="blink" style="animation-delay:-0.4s" cx="58" cy="18" r="3.4" fill="#f7b733"/><circle class="blink" style="animation-delay:-0.8s" cx="100" cy="14" r="3.4" fill="#5fd06a"/><circle class="blink" style="animation-delay:-1.2s" cx="142" cy="19" r="3.4" fill="#4f9dff"/><circle class="blink" style="animation-delay:-1.6s" cx="184" cy="18" r="3.4" fill="#ff5a5a"/><circle class="blink" style="animation-delay:-2.0s" cx="226" cy="17" r="3.4" fill="#f7b733"/><circle class="blink" style="animation-delay:-2.4s" cx="268" cy="19" r="3.4" fill="#5fd06a"/><circle class="blink" style="animation-delay:-2.8s" cx="308" cy="10" r="3.4" fill="#4f9dff"/></svg><svg class="sc" style="top:auto;bottom:0;height:24px" viewBox="0 0 330 24" preserveAspectRatio="none"><path d="M0 16q70-16 150-6t180-8v30H0z" fill="#fff" opacity=".85"/></svg>',
+  keys: { title: 'seasonal_banner_christmas', body: 'seasonal_christmas_headline', cta: 'seasonal_banner_claim' },
+  light: { accent: '#f0552c', fill: 'linear-gradient(90deg,#f97316,#ef4444)', on_accent: '#ffffff', background: '#f2f7fd', paint: 'linear-gradient(90deg,#cfe2f6,#f2f7fd)', text: '#1c3d6e', muted: '#4e5f78', highlight: '#e2542a', tile: 'rgba(255,255,255,.92)', tile_text: '#2b2b33' }
+});
+</script>
+</body>
+</html>

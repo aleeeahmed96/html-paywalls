@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="paywall" content="api=1, style=inline, width=360, height=200, theme=app, max-scale=1.3">
+<title>Premium card 3: Night, large</title>
+<!-- Two crowns, the price in the middle and a glass button. All settings: ../DESIGNS.md -->
+<link rel="stylesheet" href="../shared/inline.css">
+<link rel="preload" as="image" href="../shared/art/bn_crown_white.svg">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../shared/jakarta-bold.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../shared/jakarta-regular.woff2">
+<style>
+.glassy .btn { min-height: 44px; padding: 5px; padding-inline-start: 24px; background: rgba(255, 255, 255, .06); box-shadow: inset 0 0 0 1.500px rgba(255, 255, 255, .35); color: var(--text); font-size: 16px; } .bd { color: var(--highlight); font-size: 15px; }
+</style>
+</head>
+<body>
+<script src="../paywall.js"></script>
+<script src="../shared/strings.js"></script>
+<script src="../shared/kit.js"></script>
+<script src="../shared/inline.js"></script>
+<script>
+Banner({
+  dark: { background: '#141a33', paint: 'linear-gradient(100deg,#14214a,#17172c)', text: '#ffffff', muted: '#c9cee0', accent: '#ffffff', on_accent: '#161616', highlight: '#ffe522', tile: 'rgba(255,255,255,.12)' },
+  look: 'centre',
+  orb: true,
+  cls: 'jak glassy',
+  art: '../shared/art/bn_crown_white.svg',
+  keys: { title: 'title_full', body: 'unlock_features', cta: 'go_premium' },
+  saving: false
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="paywall" content="api=1, style=inline, width=360, height=170, theme=app, max-scale=1.3">
+<title>Premium card 6: Tools, large</title>
+<!-- Documents at both sides and a button in the middle. All settings: ../DESIGNS.md -->
+<link rel="stylesheet" href="../shared/inline.css">
+<link rel="preload" as="image" href="../shared/art/bn_unlock.webp">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../shared/jakarta-bold.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../shared/jakarta-regular.woff2">
+<style>
+.centre { min-height: 150px; } .centre > .art { width: 80px; height: 80px; top: 6px; opacity: .28; } .glassy .btn { min-height: 42px; padding: 5px; padding-inline-start: 18px; background: rgba(255, 255, 255, .22); color: var(--text); font-size: 15px; }
+</style>
+</head>
+<body>
+<script src="../paywall.js"></script>
+<script src="../shared/strings.js"></script>
+<script src="../shared/kit.js"></script>
+<script src="../shared/inline.js"></script>
+<script>
+Banner({
+  dark: { background: '#ae3bd8', paint: 'linear-gradient(90deg,#f6339a,#ad46ff)', text: '#ffffff', muted: '#fbe6ff', accent: '#ffffff', on_accent: '#161616', highlight: '#ffe522', tile: '#ffffff', orb: '#ffffff', tile_sep: '#ffffff', tile_text: '#d6249f' },
+  look: 'centre',
+  orb: true,
+  cls: 'jak glassy',
+  art: '../shared/art/bn_unlock.webp',
+  keys: { title: 'title_full', body: 'unlock_features', cta: 'go_premium' },
+  saving: false
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="paywall" content="api=1, style=inline, width=360, height=100, theme=app, max-scale=1.3">
+<title>Premium card 2: Crown and clock</title>
+<!-- A crown, the words and a short clock. All settings: ../DESIGNS.md -->
+<link rel="stylesheet" href="../shared/inline.css">
+<link rel="preload" as="image" href="../shared/art/bn_crown_white.svg">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../shared/jakarta-bold.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../shared/jakarta-regular.woff2">
+</head>
+<body>
+<script src="../paywall.js"></script>
+<script src="../shared/strings.js"></script>
+<script src="../shared/kit.js"></script>
+<script src="../shared/inline.js"></script>
+<script>
+Banner({
+  dark: { background: '#ae3bd8', paint: 'linear-gradient(90deg,#f6339a,#ad46ff)', text: '#ffffff', muted: '#fbe6ff', accent: '#ffffff', on_accent: '#161616', highlight: '#ffe522', tile: 'rgba(255,255,255,.2)', orb: '#ffffff' },
+  look: 'row',
+  end: 'clock',
+  time: '05:00',
+  units: false,
+  cls: 'jak',
+  art: '../shared/art/bn_crown_white.svg',
+  keys: { title: 'limited_offer', body: 'unlock_features', cta: 'go_premium' }
+});
+</script>
+</body>
+</html>

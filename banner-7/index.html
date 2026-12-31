@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="paywall" content="api=1, style=inline, width=360, height=150, theme=app, max-scale=1.3">
+<title>Discount banner 7: Navy box and clock</title>
+<!-- A clock at the top and a box in the corner. All settings: ../DESIGNS.md -->
+<link rel="stylesheet" href="../shared/inline.css">
+<link rel="preload" as="image" href="../shared/art/bn_box.svg">
+<style>
+.bn { min-height: 142px; } .bn > .art { position: absolute; right: 0; bottom: 0; width: 40%; } .pw-rtl .bn > .art { right: auto; left: 0; } .clock .btn { position: absolute; bottom: 0; right: 0; width: auto; } .clock .en { position: static; } .bn .cp { padding-bottom: 46px; max-width: 62%; } .clock .btn { left: 14px; right: auto; bottom: 14px; margin: 0; } .pw-rtl .clock .btn { left: auto; right: 14px; }
+</style>
+</head>
+<body>
+<script src="../paywall.js" data-preview='{"plans": ["offer", "weekly"], "query": {"intro": 1, "trial": "0", "plans": 1}}'></script>
+<script src="../shared/strings.js"></script>
+<script src="../shared/kit.js"></script>
+<script src="../shared/inline.js"></script>
+<script>
+Banner({
+  dark: { background: '#141a33', paint: 'linear-gradient(100deg,#14214a,#17172c)', text: '#ffffff', muted: '#c9cee0', accent: '#ffffff', on_accent: '#161616', highlight: '#ffe522', tile: 'rgba(255,255,255,.12)' },
+  look: 'clock',
+  time: '05:00:00',
+  side: true,
+  art: '../shared/art/bn_box.svg',
+  flip: true,
+  keys: { title: 'special_discount', body: 'unlock_features', cta: 'unlock_now' }
+});
+</script>
+</body>
+</html>

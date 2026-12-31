@@ -181,6 +181,47 @@ Raise `version` with each change.
 
 </td></tr></table>
 
+### Banner that opens a paywall
+
+`banner-5`
+
+<table><tr><td>
+
+<img src="guide/thumbs/ex8.webp" width="360">
+
+</td><td>
+
+```json
+"actions": {
+  "buy": "page:main"
+},
+"vars": {
+  "timer": "02:00:00",
+  "background": "#0f766e"
+}
+```
+
+</td></tr></table>
+
+### Floating timer, own clock
+
+`float-1`
+
+<table><tr><td>
+
+<img src="guide/thumbs/ex9.webp" width="104">
+
+</td><td>
+
+```json
+"vars": {
+  "timer": "15:00",
+  "show_close": false
+}
+```
+
+</td></tr></table>
+
 ## All designs
 
 ### Layout 4
@@ -291,6 +332,65 @@ Raise `version` with each change.
 <tr><td align="center" width="25%"><img src="guide/thumbs/ad-or-pro-1.webp" width="150"><br><code>ad-or-pro-1</code></td><td align="center" width="25%"><img src="guide/thumbs/ad-or-pro-2.webp" width="150"><br><code>ad-or-pro-2</code></td></tr>
 </table>
 
+### Discount banners 1 to 12
+
+<table>
+<tr><td align="center" width="50%"><img src="guide/thumbs/banner-1.webp" width="360"><br><code>banner-1</code></td><td align="center" width="50%"><img src="guide/thumbs/banner-2.webp" width="360"><br><code>banner-2</code></td></tr>
+<tr><td align="center" width="50%"><img src="guide/thumbs/banner-3.webp" width="360"><br><code>banner-3</code></td><td align="center" width="50%"><img src="guide/thumbs/banner-4.webp" width="360"><br><code>banner-4</code></td></tr>
+<tr><td align="center" width="50%"><img src="guide/thumbs/banner-5.webp" width="360"><br><code>banner-5</code></td><td align="center" width="50%"><img src="guide/thumbs/banner-6.webp" width="360"><br><code>banner-6</code></td></tr>
+<tr><td align="center" width="50%"><img src="guide/thumbs/banner-7.webp" width="360"><br><code>banner-7</code></td><td align="center" width="50%"><img src="guide/thumbs/banner-8.webp" width="360"><br><code>banner-8</code></td></tr>
+<tr><td align="center" width="50%"><img src="guide/thumbs/banner-9.webp" width="360"><br><code>banner-9</code></td><td align="center" width="50%"><img src="guide/thumbs/banner-10.webp" width="360"><br><code>banner-10</code></td></tr>
+<tr><td align="center" width="50%"><img src="guide/thumbs/banner-11.webp" width="360"><br><code>banner-11</code></td><td align="center" width="50%"><img src="guide/thumbs/banner-12.webp" width="360"><br><code>banner-12</code></td></tr>
+</table>
+
+### Seasonal banners 101 to 109
+
+<table>
+<tr><td align="center" width="50%"><img src="guide/thumbs/banner-101-christmas.webp" width="360"><br><code>banner-101-christmas</code></td><td align="center" width="50%"><img src="guide/thumbs/banner-102-new-year.webp" width="360"><br><code>banner-102-new-year</code></td></tr>
+<tr><td align="center" width="50%"><img src="guide/thumbs/banner-103-1212.webp" width="360"><br><code>banner-103-1212</code></td><td align="center" width="50%"><img src="guide/thumbs/banner-104-1212-dark.webp" width="360"><br><code>banner-104-1212-dark</code></td></tr>
+<tr><td align="center" width="50%"><img src="guide/thumbs/banner-105-blessed-friday.webp" width="360"><br><code>banner-105-blessed-friday</code></td><td align="center" width="50%"><img src="guide/thumbs/banner-106-black-friday.webp" width="360"><br><code>banner-106-black-friday</code></td></tr>
+<tr><td align="center" width="50%"><img src="guide/thumbs/banner-107-noir-gold.webp" width="360"><br><code>banner-107-noir-gold</code></td><td align="center" width="50%"><img src="guide/thumbs/banner-108-neon-tag.webp" width="360"><br><code>banner-108-neon-tag</code></td></tr>
+<tr><td align="center" width="50%"><img src="guide/thumbs/banner-109-countdown.webp" width="360"><br><code>banner-109-countdown</code></td></tr>
+</table>
+
+### Premium cards 1 to 7
+
+<table>
+<tr><td align="center" width="50%"><img src="guide/thumbs/card-1.webp" width="360"><br><code>card-1</code></td><td align="center" width="50%"><img src="guide/thumbs/card-2.webp" width="360"><br><code>card-2</code></td></tr>
+<tr><td align="center" width="50%"><img src="guide/thumbs/card-3.webp" width="360"><br><code>card-3</code></td><td align="center" width="50%"><img src="guide/thumbs/card-4.webp" width="360"><br><code>card-4</code></td></tr>
+<tr><td align="center" width="50%"><img src="guide/thumbs/card-5.webp" width="360"><br><code>card-5</code></td><td align="center" width="50%"><img src="guide/thumbs/card-6.webp" width="360"><br><code>card-6</code></td></tr>
+<tr><td align="center" width="50%"><img src="guide/thumbs/card-7.webp" width="360"><br><code>card-7</code></td></tr>
+</table>
+
+### Remove ads banners and cards
+
+<table>
+<tr><td align="center" width="50%"><img src="guide/thumbs/remove-ads-banner-1.webp" width="360"><br><code>remove-ads-banner-1</code></td><td align="center" width="50%"><img src="guide/thumbs/remove-ads-banner-2.webp" width="360"><br><code>remove-ads-banner-2</code></td></tr>
+<tr><td align="center" width="50%"><img src="guide/thumbs/remove-ads-banner-3.webp" width="360"><br><code>remove-ads-banner-3</code></td><td align="center" width="50%"><img src="guide/thumbs/remove-ads-banner-4.webp" width="360"><br><code>remove-ads-banner-4</code></td></tr>
+<tr><td align="center" width="50%"><img src="guide/thumbs/remove-ads-card-1.webp" width="360"><br><code>remove-ads-card-1</code></td><td align="center" width="50%"><img src="guide/thumbs/remove-ads-card-2.webp" width="360"><br><code>remove-ads-card-2</code></td></tr>
+<tr><td align="center" width="50%"><img src="guide/thumbs/remove-ads-card-3.webp" width="360"><br><code>remove-ads-card-3</code></td><td align="center" width="50%"><img src="guide/thumbs/remove-ads-card-4.webp" width="360"><br><code>remove-ads-card-4</code></td></tr>
+</table>
+
+### In place of an ad
+
+<table>
+<tr><td align="center" width="50%"><img src="guide/thumbs/no-fill-1.webp" width="360"><br><code>no-fill-1</code></td></tr>
+</table>
+
+### Floating timers 1 to 7
+
+<table>
+<tr><td align="center" width="25%"><img src="guide/thumbs/float-1.webp" width="104"><br><code>float-1</code></td><td align="center" width="25%"><img src="guide/thumbs/float-2.webp" width="104"><br><code>float-2</code></td><td align="center" width="25%"><img src="guide/thumbs/float-3.webp" width="104"><br><code>float-3</code></td><td align="center" width="25%"><img src="guide/thumbs/float-4.webp" width="104"><br><code>float-4</code></td></tr>
+<tr><td align="center" width="25%"><img src="guide/thumbs/float-5.webp" width="104"><br><code>float-5</code></td><td align="center" width="25%"><img src="guide/thumbs/float-6.webp" width="104"><br><code>float-6</code></td><td align="center" width="25%"><img src="guide/thumbs/float-7.webp" width="104"><br><code>float-7</code></td></tr>
+</table>
+
+### Seasonal floating timers 121 to 127
+
+<table>
+<tr><td align="center" width="25%"><img src="guide/thumbs/float-121-christmas.webp" width="104"><br><code>float-121-christmas</code></td><td align="center" width="25%"><img src="guide/thumbs/float-122-new-year.webp" width="104"><br><code>float-122-new-year</code></td><td align="center" width="25%"><img src="guide/thumbs/float-123-1212.webp" width="104"><br><code>float-123-1212</code></td><td align="center" width="25%"><img src="guide/thumbs/float-124-1212-dark.webp" width="104"><br><code>float-124-1212-dark</code></td></tr>
+<tr><td align="center" width="25%"><img src="guide/thumbs/float-125-blessed-friday.webp" width="104"><br><code>float-125-blessed-friday</code></td><td align="center" width="25%"><img src="guide/thumbs/float-126-black-friday.webp" width="104"><br><code>float-126-black-friday</code></td><td align="center" width="25%"><img src="guide/thumbs/float-127-christmas-gift.webp" width="104"><br><code>float-127-christmas-gift</code></td></tr>
+</table>
+
 ## All settings
 
 | Setting | Goes in | Values | What it does |
@@ -331,6 +431,28 @@ Raise `version` with each change.
 | `title` | `texts`.en | text | Title. *word* is coloured, [word] becomes a pill |
 | `cta` | `texts`.en | text | Button text |
 | `cta_offer` | `texts`.en | text | Discount button text. For seasonal designs |
+| `body` | `texts`.en | text | Second line |
+| `title_key` | `vars` | text | Built-in title. A translated text by its name: special_discount, limited_offer, exclusive, go_pro, unlock_premium, remove_ads |
+| `cta_key` | `vars` | text | Built-in button text. seasonal_banner_claim, claim_now, unlock_now, go_premium, cta_upgrade, cta_remove_ads, cta_try_premium |
+| `show_body` | `vars` | `true`, `false` | Show the second line. Shown by itself when a tap opens a paywall |
+| `show_price` | `vars` | `true`, `false` | Show the price. Always shown when a tap buys |
+| `show_terms` | `vars` | `true`, `false` | Show "Cancel anytime". Always shown when a tap buys |
+| `show_discount` | `vars` | `true`, `false` | Show the saving. Needs a lower first price in Play |
+| `show_close` | `vars` | `true`, `false` | Close button |
+| `close_circle_color` | `vars` | `#RRGGBB` | Close circle colour |
+| `highlight` | `vars` | `#RRGGBB` | Colour of the saving |
+| `radius` | `vars` | number, about 0 to 40 | Corners |
+| `margin_x` | `vars` | number, about 0 to 40 | Space at the sides. 16 by default |
+| `margin_y` | `vars` | number, about 0 to 40 | Space above and below. 8 by default |
+| `min_height` | `vars` | number, about 60 to 260 | Least height |
+| `icon_url` | `vars` | link in this repo | Picture |
+| `timer_text_color` | `vars` | `#RRGGBB` | Clock colour |
+| `ribbon_top` | `vars` | number, about 0 to 1 | Clock: top. 0 is the top of the picture, 1 the bottom |
+| `ribbon_bottom` | `vars` | number, about 0 to 1 | Clock: bottom |
+| `ribbon_start` | `vars` | number, about 0 to 1 | Clock: left |
+| `ribbon_end` | `vars` | number, about 0 to 1 | Clock: right |
+| `scale` | the placement | number, about 0.5 to 2 | Size. 1 is as designed. Seen in the app, not in this preview |
+| `position` | the placement | `bottom_end`, `bottom_start`, `center_end`, `center_start`, `top_end`, `top_start` | Where it starts. The user can drag it. Seen in the app, not in this preview |
 | `features` | `data` | list | Features, one per line |
 
 More, for finer work:
@@ -342,6 +464,33 @@ More, for finer work:
 - More colours: `surface`, `border`, `selected`, `badge_text`, `check`, `cross`, `card`, `row`, `sheet`, `toggle`, `track`, `title_start`, `title_end`.
 - `data.top` and `data.bottom`: the whole screen as a list of blocks, as in layout 9 of the old SDK. Copy the lists from a design's `index.html` and rearrange them.
 - `texts` takes every language: `{ "en": { "title": "..." }, "ar": { "title": "..." } }`. Languages you leave out keep the built-in text (27 languages).
+
+## Banners, cards and floating timers
+
+They are part of a screen instead of opening over it. In app 102 the places are `home_banner`, `settings_card` and `home_timer` (floating); each stays empty until Remote Config names a design for it.
+
+- **A tap buys** the plan at once. The banner then always shows its price and terms. To open a paywall instead: `"actions": { "buy": "page:main" }`.
+- It shows only when Play has a price for its plan, and only to people who do not own it. After a close (`show_close`) it stays away until the app starts again.
+- `"display"` works as on a paywall: `3` skips three starts of the screen and shows on the fourth.
+- A floating timer also takes `"scale": 0.8`, `"position": "bottom_end"` and `"margin": 88` (space to the edge, in dp) next to `url`.
+- `timer_end` is `close` here: the banner goes away with its clock. `restart` and `stay` keep it. The clock starts again each time the app starts.
+- `cta_animation` can be `pulse` or `shimmer`. `tile`, `tile_text` and `tile_sep` colour the clock.
+
+```json
+{ "placements": {
+  "home_banner": {
+    "url": "https://raw.githubusercontent.com/aleeeahmed96/html-paywalls/main/banner-5/index.html",
+    "plans": [{ "id": "weekly", "sku": "your_weekly_sku" }],
+    "actions": { "buy": "page:main" },
+    "vars": { "timer": "02:00:00", "show_close": true }
+  },
+  "home_timer": {
+    "url": "https://raw.githubusercontent.com/aleeeahmed96/html-paywalls/main/float-1/index.html",
+    "plans": [{ "id": "weekly", "sku": "your_weekly_sku" }],
+    "position": "bottom_end", "scale": 0.9
+  }
+} }
+```
 
 ## Buttons the app has to handle
 

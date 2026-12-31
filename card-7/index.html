@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="paywall" content="api=1, style=inline, width=360, height=140, theme=app, max-scale=1.3">
+<title>Premium card 7: Gold</title>
+<!-- A golden crown on gold waves. Follows dark mode. All settings: ../DESIGNS.md -->
+<link rel="stylesheet" href="../shared/inline.css">
+<link rel="preload" as="image" href="../shared/art/bn_crown.webp">
+<style>
+.wav { position: absolute; top: 0; left: 0; width: 100%; height: 100%; } .pw-dark .wav { opacity: .25; } .wide > .art { width: 104px; right: 16px; bottom: auto; top: calc(50% - 38px); } .pw-rtl .wide > .art { left: 16px; } .wide .tt { font-size: 19px; }
+</style>
+</head>
+<body>
+<script src="../paywall.js"></script>
+<script src="../shared/strings.js"></script>
+<script src="../shared/kit.js"></script>
+<script src="../shared/inline.js"></script>
+<script>
+Banner({
+  light: { background: '#fdd27c', paint: 'linear-gradient(105deg,#fdeac2,#fdcb73)', text: '#000000', muted: 'rgba(0,0,0,.72)', accent: '#ff9017', on_accent: '#ffffff', highlight: '#c8360b' },
+  dark: { background: '#4a3410', paint: 'linear-gradient(105deg,#2e2412,#5c3f0e)', text: '#fff4dc', muted: 'rgba(255,244,220,.7)', accent: '#ff9017', on_accent: '#ffffff', highlight: '#ffd27a' },
+  look: 'wide',
+  motion: 'shimmer',
+  art: '../shared/art/bn_crown.webp',
+  scene: '<svg class="wav" viewBox="0 0 328 126" preserveAspectRatio="none"><path d="M113 126c32-36 62-52 94-52 17 0 27 2 36 4 27 7 57 24 85 12v36z" fill="#ffe3a0" fill-opacity=".4"/><path d="M278 45c14-19 32-30 50-34v39c-14 0-33-2-50-5z" fill="#fff6dc" fill-opacity=".45"/></svg>',
+  keys: { title: 'qr_pro_title', body: 'qr_pro_text', cta: 'qr_pro_upgrade' }
+});
+</script>
+</body>
+</html>

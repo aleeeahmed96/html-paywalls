@@ -67,6 +67,12 @@
       out.border = out.card_line = out.toggle_line = out.row_line = out.table_line = out.divider = night ? '#3a3a42' : '#e3e5e8';
       if (out.selected && !v.selected) out.selected = out.row_on_line = out.switch_on = out.check = out.accent;
       out.text = out.title_start = out.title_end = night ? '#fff' : '#111'; out.muted = out.sub = out.soft = night ? '#b5b5bd' : '#6e6e6e'; }
+    if (design.inline && rgb(v.background) && !legible) { // a button and a saving that can be seen on it
+      out.highlight = out.text;
+      out.tile = 'rgba(127,127,127,.28)'; out.tile_text = out.tile_sep = out.text; out.tile_line = 'transparent';
+      if (!v.accent && !out.fill && Math.abs(light(out.accent) - light(v.background)) < 0.25) { out.accent = out.text; out.on_accent = v.background; }
+    }
+    if (design.inline && rgb(v.accent)) delete out.fill;
     for (k in v) if (rgb(v[k])) out[k] = v[k];
     if (!out.row_on || v.selected || v.accent || v.surface) out.row_on = mix(out.row_on_line, out.row, light(out.background) < 0.5 ? 0.16 : 0.08);
     if (!out.pro_fill || v.selected || v.accent) out.pro_fill = mix(out.pro, out.table, light(out.background) < 0.5 ? 0.18 : 0.07);
@@ -77,7 +83,7 @@
     // It also takes the place of a painted background.
     if (rgb(v.background)) {
       seen.night = night;
-      s += design.popup ? 'body .pop{background:' + v.background + '!important}' : 'body{background:' + v.background + '!important}.back{display:none}';
+      s += design.inline ? '.bn,.fl:not(.santa) .disc{background:' + v.background + '!important}' : design.popup ? 'body .pop{background:' + v.background + '!important}' : 'body{background:' + v.background + '!important}.back{display:none}';
     }
     return s;
   }
@@ -579,6 +585,8 @@
     if (lang !== 'en') own[lang] = Object.assign({}, words[lang], (d.texts || {})[lang]);
     // The page's title is one key, whatever text a design starts with: Remote Config then changes `title` on every page.
     if (d.title_key) for (k in own) own[k].title = (words[k] || {})[d.title_key] || words.en[d.title_key];
+    // Which built-in text a banner starts with; Remote Config picks another one with `title_key`, `body_key`, `cta_key`.
+    for (var part in d.keys || {}) for (k in own) { var key = (P.vars || {})[part + '_key'] || d.keys[part]; own[k][part] = (words[k] || {})[key] || words.en[key] || ''; }
     box.type = 'application/json'; box.id = 'paywall-strings'; box.textContent = JSON.stringify(own);
     document.body.appendChild(box);
     style.textContent = colours() + (d.css || '');
@@ -591,7 +599,8 @@
     var x = '<button class="x' + (end ? ' at-end' : opt('close_position') === 'start' ? ' at-start' : '') + (yes(opt('close_circle')) ? ' round' : '') + '" data-action="close" aria-label="Close"' + css({ '--x': opt('close_color'), '--x-circle': opt('close_circle_color'), '--x-size': opt('close_size'), '--x-top': opt('close_top'), '--x-side': opt('close_side') }) + '><svg viewBox="0 0 12 12"><path d="M1 1l10 10M11 1L1 11"/></svg></button>';
     var page = document.createElement('div');
     page.className = 'kit ' + (d.name || '') + (d.popup ? ' popup' : '');
-    if (d.popup) {
+    if (d.inline) page.innerHTML = build(opt('top', d.top));
+    else if (d.popup) {
       page.innerHTML = '<div class="shade"></div><div class="pop ' + (d.popup === true ? '' : d.popup) + '">' + (d.x === false ? '' : x) + build(opt('top', d.top)) + build(opt('bottom', d.bottom || [])) + '</div>';
     } else {
       page.innerHTML = (bg ? '<div class="back">' + picture(bg, 'cover') + '<i' + css({ opacity: opt('background_scrim', 0.55) + '' }) + '></i></div>' : '') + '<div class="glow"></div>' + (d.x === false ? '' : x) +

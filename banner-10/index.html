@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="paywall" content="api=1, style=inline, width=360, height=110, theme=app, max-scale=1.3">
+<title>Discount banner 10: Shop window and clock</title>
+<!-- The shop window with a short clock. All settings: ../DESIGNS.md -->
+<link rel="stylesheet" href="../shared/inline.css">
+<style>
+.bn { overflow: visible; min-height: 92px; padding: 24px 16px 12px; margin: 0 6px; border-radius: 0 0 14px 14px; box-shadow: inset 0 0 0 1px rgba(246, 51, 154, .3); }
+.awn { position: absolute; z-index: 0; top: -2px; left: -6px; right: -6px; height: 62%; border-radius: 3px; background: linear-gradient(90deg, #ad46ff, #f6339a); } .awn + .cp { z-index: 1; }
+.awn i { position: absolute; top: 9px; left: 6px; right: 6px; bottom: -3px; background: radial-gradient(circle at 17px 0, transparent 9px, var(--background) 9.5px) 0 0 / 34px 100%; }
+</style>
+</head>
+<body>
+<script src="../paywall.js" data-preview='{"plans": ["offer", "weekly"], "query": {"intro": 1, "trial": "0", "plans": 1}}'></script>
+<script src="../shared/strings.js"></script>
+<script src="../shared/kit.js"></script>
+<script src="../shared/inline.js"></script>
+<script>
+Banner({
+  light: { background: '#fbf7ee', text: '#16161a', muted: '#5b5560', accent: '#f6339a', on_accent: '#ffffff', highlight: '#f6339a', tile: '#f6339a', tile_text: '#ffffff', tile_sep: '#f6339a' },
+  look: 'row',
+  end: 'clock',
+  above: 'time_left',
+  time: '05:00',
+  units: false,
+  scene: '<div class="awn"><i></i></div>',
+  keys: { title: 'limited_offer', body: 'unlock_features', cta: 'seasonal_banner_claim' }
+});
+</script>
+</body>
+</html>

@@ -18,6 +18,9 @@
   var closable = false;
   var drawn = false;
   var viewport;
+  /** A banner or a card inside a screen of the app: as wide as its place, as tall as its content. */
+  var inline = !!boot.inline;
+  var scale = 1, tall = 0;
 
   function each(list, fn) { for (var i = 0; i < list.length; i++) fn(list[i], i); }
   function all(selector, from) { return (from || document).querySelectorAll(selector); }
@@ -36,7 +39,8 @@
 
   function fit() {
     var s = state.screen, d = boot.design;
-    var k = Math.max(d.min, Math.min(d.max, Math.min(s.w / d.w, s.h / d.h)));
+    var k = Math.max(d.min, Math.min(d.max, inline ? s.w / d.w : Math.min(s.w / d.w, s.h / d.h)));
+    if (native) scale = k;
     if (native) {
       if (!viewport) {
         viewport = document.createElement('meta');
@@ -46,9 +50,16 @@
       viewport.content = 'width=' + Math.round(s.w / k) + ',initial-scale=' + k + ',minimum-scale=' + k + ',maximum-scale=' + k + ',user-scalable=no';
     }
     each(['top', 'bottom', 'left', 'right'], function (side) {
-      root.style.setProperty('--safe-' + side, (s[side] / k).toFixed(2) + 'px');
+      root.style.setProperty('--safe-' + side, (inline ? 0 : s[side] / k).toFixed(2) + 'px');
     });
     toggle('pw-wide', s.w > s.h);
+  }
+
+  /** The app gives an inline page exactly the height it needs. */
+  function measure() {
+    if (!inline || !drawn) return;
+    var h = Math.ceil(root.getBoundingClientRect().height * scale);
+    if (h !== tall) send({ type: 'size', height: tall = h });
   }
 
   // ---- words
@@ -209,6 +220,7 @@
     });
     shrink();
     if (drawn) emit('change', api);
+    measure();
   }
 
   /** `data-fit="2"`: the text gets smaller, to 60% at most, until it fits two lines. */
@@ -287,7 +299,7 @@
   }
   /** "No" only after a few looks: a slow phone may still be fading the button in. */
   function checkClose(looks) {
-    if (!closable) return;
+    if (!closable || inline) return;
     var visible = closeVisible();
     if (visible || !(looks > 0)) send({ type: 'close_visible', visible: visible });
     else setTimeout(function () { checkClose(looks - 1); }, 700);
@@ -311,7 +323,7 @@
     state = next;
     if (JSON.stringify(before.screen) !== JSON.stringify(next.screen)) {
       fit();
-      setTimeout(function () { shrink(); checkClose(2); emit('resize', api); }, 250);
+      setTimeout(function () { shrink(); checkClose(2); emit('resize', api); measure(); }, inline ? 60 : 250);
     }
     if (!drawn) return;
     draw();
@@ -327,7 +339,7 @@
     t: function (key) { return format(strings[key] || ''); },
     format: function (text) { return format(text); },
     track: function (name, params) { send({ type: 'track', name: name, params: params || {} }); },
-    placement: boot.placement, lang: boot.lang, vars: boot.vars, data: boot.data, dark: boot.dark,
+    actions: boot.actions || {}, placement: boot.placement, lang: boot.lang, vars: boot.vars, data: boot.data, dark: boot.dark,
     _state: onState
   };
   Object.defineProperty(api, 'plan', { get: function () { return plan(selected); } });
@@ -340,6 +352,7 @@
   root.dir = RTL.test(boot.lang) ? 'rtl' : 'ltr';
   for (var name in boot.vars) if (/^#|^\d|^rgb|^hsl/.test(String(boot.vars[name]))) root.style.setProperty('--' + name, boot.vars[name]);
   toggle('pw-dark', boot.dark);
+  toggle('pw-inline', inline);
   fit();
 
   var css = document.createElement('style');
@@ -348,6 +361,8 @@
     '*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}' +
     'body{margin:0;-webkit-user-select:none;user-select:none;overscroll-behavior:none}' +
     '[hidden]{display:none!important}' +
+    'html.pw-inline,html.pw-inline body{height:auto;min-height:0;overflow:hidden;background:transparent!important}' +
+    'html.pw-inline body{display:flow-root}' + // margins count in the height
     '[data-fit]{min-width:0;max-width:100%}' + // or a flex row grows instead of the text shrinking
     'button{font:inherit;color:inherit;border:0;background:none;padding:0;margin:0}' +
     // Nothing moves before anyone can see it.
@@ -373,6 +388,8 @@
       if (said) return;
       said = true;
       shrink(); // with the real fonts
+      measure();
+      if (inline && window.ResizeObserver) new ResizeObserver(measure).observe(root);
       var light = luminance(getComputedStyle(document.body).backgroundColor);
       if (light === null) light = luminance(getComputedStyle(root).backgroundColor);
       send({ type: 'ready', dark: light === null ? !!boot.dark : light < 0.5 });
@@ -391,8 +408,8 @@
     var block = document.querySelector('script[src$="paywall.js"]');
     try { config = JSON.parse((block && block.getAttribute('data-preview')) || '{}'); } catch (e) { console.error(e); }
     for (var k in config.query) if (q[k] == null) q[k] = config.query[k];
-    // The guide passes Remote Config's JSON in the address: vars, data and texts.
-    ['vars', 'data', 'texts'].forEach(function (k) { if (q[k]) try { config[k] = Object.assign({}, config[k], JSON.parse(q[k])); } catch (e) { console.error(e); } });
+    // The guide passes Remote Config's JSON in the address: vars, data, texts and actions.
+    ['vars', 'data', 'texts', 'actions'].forEach(function (k) { if (q[k]) try { config[k] = Object.assign({}, config[k], JSON.parse(q[k])); } catch (e) { console.error(e); } });
     var meta = {};
     each(((document.querySelector('meta[name=paywall]') || {}).content || '').split(','), function (p) { var kv = p.split('='); meta[kv[0].trim()] = (kv[1] || '').trim(); });
     if (q.theme) meta.theme = q.theme;
@@ -405,7 +422,7 @@
       return p;
     }
     return {
-      api: 1, placement: 'preview', lang: q.lang || 'en', dark: meta.theme === 'dark', app: 'PDF Reader',
+      api: 1, placement: 'preview', lang: q.lang || 'en', dark: meta.theme === 'dark', inline: /^(inline|floating)$/.test(meta.style), app: 'PDF Reader',
       design: { w: +meta.width || 360, h: +meta.height || 640, min: 0.85, max: 1.6 }, actions: config.actions || {}, texts: config.texts || {}, vars: config.vars || {}, data: config.data || {},
       state: {
         plans: /loading|failed|offline/.test(q.state) ? ids.map(function (id, i) { return { id: id, isDefault: !i }; }) : [sample(ids[0], 'week', '1,200.00', '171.43', '1,200.00', q.trial !== '0', 0), sample(ids[1], 'year', '9,900.00', '27.12', '189.86', false, 84)].slice(0, +q.plans || 2),

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="paywall" content="api=1, style=inline, width=360, height=80, theme=app, max-scale=1.3">
+<title>In place of an ad</title>
+<!-- For the room of an ad that did not load. Follows dark mode. All settings: ../DESIGNS.md -->
+<link rel="stylesheet" href="../shared/inline.css">
+<style>
+.wrap { padding: 0 !important; } .bn { border-radius: 0; min-height: 76px; padding: 6px 10px; } .row > .art { width: 48px; height: 48px; margin-inline-end: 8px; } .tt { font-size: 14px; font-weight: 700; } .bd { font-size: 11px; margin-top: 2px; } .btn { min-height: 42px; min-width: 80px; font-size: 15px; font-weight: 500; }
+</style>
+</head>
+<body>
+<script src="../paywall.js"></script>
+<script src="../shared/strings.js"></script>
+<script src="../shared/kit.js"></script>
+<script src="../shared/inline.js"></script>
+<script>
+Banner({
+  light: { background: '#fafafa', paint: 'linear-gradient(90deg,#ddf2e5,#fafafa)', text: '#0f172a', muted: '#475569', accent: '#19a050', on_accent: '#ffffff', highlight: '#19a050', border: '#e4e4e5' },
+  dark: { background: '#0e0e10', paint: 'linear-gradient(90deg,#143825,#0e0e10)', text: '#ffffff', muted: '#a4a4ab', accent: '#19a050', on_accent: '#ffffff', highlight: '#19a050', border: '#1e1e22' },
+  look: 'row',
+  cls: 'line',
+  art: '<svg viewBox="0 0 48 48"><path d="M24 1l4 4.500 5.700-2 2 5.700 6 .8-.8 6L46.500 20 43 25l3 5-5 3.200.300 6-6 .3-3.200 5-5.300-2.700L21.500 45 18 40l-6 .600-.900-6L5 32.500 7.300 27 3.500 22 8 18.300 7.500 12l6-.600 2.300-5.700 5.700 1.600z" fill="#f7b731"/><circle cx="24" cy="24" r="15" fill="#e58f0a"/><path d="M15.500 18.500l5 3.800L24 16l3.500 6.300 5-3.800-1.600 10.500H17.100z" fill="#fff"/></svg>',
+  saving: false,
+  keys: { title: 'nofill_title', body: 'nofill_text', cta: 'cta_upgrade' }
+});
+</script>
+</body>
+</html>
