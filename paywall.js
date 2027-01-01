@@ -413,7 +413,7 @@
     var meta = {};
     each(((document.querySelector('meta[name=paywall]') || {}).content || '').split(','), function (p) { var kv = p.split('='); meta[kv[0].trim()] = (kv[1] || '').trim(); });
     if (q.theme) meta.theme = q.theme;
-    var ids = config.plans || ['weekly', 'annual'];
+    var ids = (config.plans || ['weekly', 'annual']).concat('monthly');
     function sample(id, unit, price, perDay, perWeek, trial, save) {
       var p = { id: id, available: true, subscription: true, isDefault: id === ids[0], price: 'Rs ' + price, zero: 'Rs 0.00', unit: unit, count: 1, periodText: '1 ' + unit, perDay: 'Rs ' + perDay, perWeek: 'Rs ' + perWeek, save: save };
       if (+q.intro) { p.introPrice = 'Rs 50.00'; p.introUnit = unit; p.introText = '1 ' + unit; p.introCycles = 2; p.introTotal = '2 ' + unit + 's'; p.introSave = 50; }
@@ -425,7 +425,7 @@
       api: 1, placement: 'preview', lang: q.lang || 'en', dark: meta.theme === 'dark', inline: /^(inline|floating)$/.test(meta.style), app: 'PDF Reader',
       design: { w: +meta.width || 360, h: +meta.height || 640, min: 0.85, max: 1.6 }, actions: config.actions || {}, texts: config.texts || {}, vars: config.vars || {}, data: config.data || {},
       state: {
-        plans: /loading|failed|offline/.test(q.state) ? ids.map(function (id, i) { return { id: id, isDefault: !i }; }) : [sample(ids[0], 'week', '1,200.00', '171.43', '1,200.00', q.trial !== '0', 0), sample(ids[1], 'year', '9,900.00', '27.12', '189.86', false, 84)].slice(0, +q.plans || 2),
+        plans: /loading|failed|offline/.test(q.state) ? ids.slice(0, +q.plans || 2).map(function (id, i) { return { id: id, isDefault: !i }; }) : [sample(ids[0], 'week', '1,200.00', '171.43', '1,200.00', q.trial !== '0', 0), sample(ids[1], 'year', '9,900.00', '27.12', '189.86', false, 84), sample(ids[2], 'month', '2,900.00', '96.67', '676.67', false, 43)].slice(0, +q.plans || 2),
         prices: q.state === 'failed' || q.state === 'offline' ? 'failed' : q.state === 'loading' ? 'loading' : 'ready', offline: q.state === 'offline', buying: false, shown: false, closeDelay: +q.close || 0,
         screen: { w: innerWidth, h: innerHeight, top: 24, bottom: 16, left: 0, right: 0 }
       }

@@ -311,7 +311,9 @@
   // Features, for every list and table that Remote Config doesn't fill.
   var FEATURES = [{ key: 'f_all', icon: 'all' }, { key: 'f_ads', icon: 'ads' }, { key: 'f_fast', icon: 'fast' }, { key: 'f_support', icon: 'support', free_value: 'yes' }];
   function features(b) { return opt('benefits') || opt('features', FEATURES, b); }
-  function rows(b) { return opt('free_vs_paid', null, b) || opt('compare', FEATURES, b); }
+  function rows(b) { return opt('free_vs_paid') || opt('compare') || P.data.features || opt('free_vs_paid', null, b) || opt('compare', FEATURES, b); }
+  /** A picture fills the room that is left, unless Remote Config says how high it is. */
+  function grows(b, bleed) { return b.weight && !bleed && opt('hero_height') == null; }
   function picture(src, fit) {
     if (/\.json(\?|$)/.test(src)) return '<div class="lottie" data-lottie="' + esc(src) + '"></div>';
     if (/\.(webm|mp4)(\?|$)/.test(src)) return '<video src="' + esc(src) + '" muted loop playsinline autoplay' + css({ 'object-fit': fit }) + '></video>';
@@ -336,7 +338,7 @@
   blocks.note = function (b) { return '<div class="note"' + css({ 'margin-top': +opt('cta_margin_bottom', b.gap == null ? 8 : b.gap) }) + ' data-k="' + (b.k || 'terms') + '"></div>'; };
   blocks.hero = function (b) {
     var bleed = yes(opt('hero_bleed', false, b)), h = +opt('hero_height', bleed ? b.bleed_height || 300 : b.height || 220, b);
-    return '<div class="hero' + (bleed ? ' bleed' : '') + '"' + css({ 'flex-basis': h, 'max-height': b.weight && !bleed ? b.max || null : null, 'flex-grow': b.weight && !bleed ? '1' : null, margin: bleed ? null : b.margin }) + '>' +
+    return '<div class="hero' + (bleed ? ' bleed' : '') + '"' + css({ 'flex-basis': h, 'max-height': grows(b, bleed) ? b.max || null : null, 'flex-grow': grows(b, bleed) ? '1' : null, margin: bleed ? null : b.margin }) + '>' +
       picture(hero(b), bleed ? 'cover' : 'contain') + '</div>';
   };
   /** Slides that move on by themselves. `dots`: dots, pill, bars (a story), none. `titles`: under the pictures. */
@@ -344,7 +346,7 @@
     var list = opt('slides', b.slides || [{ image: '../shared/art/convert.webp', key: 'f_all' }, { image: '../shared/art/daynight.webp', key: 'f_ads' }, { image: '../shared/art/read.webp', key: 'f_fast' }]);
     var bleed = yes(opt('hero_bleed', false, b)), h = +opt('hero_height', bleed ? b.bleed_height || 340 : b.height || 250, b), dots = b.dots || 'dots';
     var marks = list.length > 1 && dots !== 'none' ? '<div class="marks ' + dots + '">' + map(list, function () { return '<i><b></b></i>'; }) + '</div>' : '';
-    var pics = '<div class="pics' + (bleed ? ' bleed' : '') + '"' + css({ 'flex-basis': h, 'flex-grow': b.weight && !bleed ? '1' : null }) + '>' + map(list, function (s, i) {
+    var pics = '<div class="pics' + (bleed ? ' bleed' : '') + '"' + css({ 'flex-basis': h, 'flex-grow': grows(b, bleed) ? '1' : null }) + '>' + map(list, function (s, i) {
       return '<div class="pic' + (i ? '' : ' is-now') + '">' + picture((!P.dark && s.image_light) || s.image, bleed ? 'cover' : 'contain') + '</div>';
     }) + '</div>';
     var names = b.titles ? '<div class="names">' + map(list, function (s, i) {
