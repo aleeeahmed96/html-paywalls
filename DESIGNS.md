@@ -414,6 +414,7 @@ Raise `version` with each change.
 | `close_position` | `vars` | `start`, `end` | Close button side. start is left, end is right (mirrored in Arabic) |
 | `close_circle` | `vars` | `true`, `false` | Circle behind close |
 | `close_color` | `vars` | `#RRGGBB` | Close colour |
+| `close_delay_ms` | the placement | number, about 0 to 30000 | Close button appears after. In milliseconds: 3000 is 3 seconds. Until then there is no X, and on a paywall Back does nothing. 0 shows it at once |
 | `timer` | `vars` | text | Countdown. "10:00" or "23:59:00". 0 hides it. Shown by designs that have a clock |
 | `timer_end` | `vars` | `stay`, `restart`, `close`, `hide` | When the clock ends |
 | `discount_percent` | `vars` | number, about 1 to 90 | Discount %. Only for a plan where Play has no first price. Otherwise the real saving is worked out from Play |
