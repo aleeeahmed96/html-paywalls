@@ -572,17 +572,24 @@
   }
   function play(el) {
     if (!window.lottie) return;
-    var a = window.lottie.loadAnimation({ container: el, path: el.getAttribute('data-lottie'), autoplay: false, loop: true });
+    var a = window.lottie.loadAnimation({ container: el, path: el.getAttribute('data-lottie'), autoplay: false, loop: false });
+    var ready = false;
+    a.setSubframe(false);
     var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    a.addEventListener('DOMLoaded', function () { if (still) a.goToAndStop(90, true); else if (seen.shown) a.play(); });
-    P.on('shown', function () { if (!still) a.play(); });
+    a.addEventListener('DOMLoaded', function () { ready = true; if (still) a.goToAndStop(90, true); else if (seen.shown) run(); });
+    P.on('shown', function () { if (!still && ready) run(); });
+    /** Once, and again as far as frame 90, where every badge is in view; then it rests. */
+    function run() { a.playSegments([[0, a.totalFrames], [0, Math.min(91, a.totalFrames)]], true); }
   }
 
   // ---- start
 
   window.Kit = function (d) {
     design = d;
-    var words = window.KIT_STRINGS || {}, box = document.createElement('script'), style = document.createElement('style'), lang = P.lang, own = {}, k;
+    var words = window.KIT_STRINGS || {}, box = document.createElement('script'), style = document.createElement('style'), lang = P.lang, short = lang.split('-')[0], own = {}, k;
+    // "pt-BR" reads "pt" when there is nothing closer.
+    words[lang] = words[lang] || words[short] || {};
+    if (d.texts) d.texts[lang] = d.texts[lang] || d.texts[short];
     own.en = Object.assign({}, words.en, (d.texts || {}).en);
     if (lang !== 'en') own[lang] = Object.assign({}, words[lang], (d.texts || {})[lang]);
     // The page's title is one key, whatever text a design starts with: Remote Config then changes `title` on every page.

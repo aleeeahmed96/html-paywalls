@@ -15,8 +15,9 @@ Web pages that our apps show as premium screens. Each folder is one page. An app
 
 ## Change a page
 
-1. Edit the page and push to `main`.
-2. In Remote Config, raise that placement's `version`. Apps check the page on their next start.
+1. Edit the page and push to `main`. Testers, whose links say `/main/`, see it on the next start.
+2. When it is right, give it the next version: `git tag v2 && git push origin v2`. Never move or reuse a version.
+3. In the release Remote Config, change `/v1/` in the links to `/v2/`. To go back, write `/v1/` again.
 
 ## Test a page first
 

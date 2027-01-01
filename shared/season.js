@@ -7,6 +7,9 @@
 (function () {
   'use strict';
   var B = window.Kit.blocks, still = window.matchMedia('(prefers-reduced-motion: reduce)').matches, scenes = [], begun;
+  /** Little memory (Android Go and the like): half as much falls, half as often, and the light stands still. */
+  var weak = navigator.deviceMemory <= 2, gap = weak ? 30 : 14, last = -99, next = 0;
+  if (weak) document.documentElement.classList.add('weak');
   function svg(box, body, cls) { return '<svg class="' + (cls || '') + '" viewBox="' + box + '">' + body + '</svg>'; }
   function many(n, fn) { var s = ''; for (var i = 0; i < n; i++) s += fn(i); return s; }
   function rand(seed) { return function () { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }; }
@@ -77,7 +80,7 @@
   function setUp(c) {
     var g = c.getContext('2d'), k = Math.min(window.devicePixelRatio || 1, 2), r = rand(41), kind = c.getAttribute('data-kind'), colors = c.getAttribute('data-colors').split(' '), list = [], w = c.clientWidth, h = c.clientHeight;
     c.width = w * k; c.height = h * k; g.scale(k, k);
-    for (var i = 0; i < +c.getAttribute('data-count'); i++) list.push([r(), r(), r(), r(), r(), colors[i % colors.length]]);
+    for (var i = 0; i < c.getAttribute('data-count') / (weak ? 2 : 1); i++) list.push([r(), r(), r(), r(), r(), colors[i % colors.length]]);
     return function (t) {
       g.clearRect(0, 0, w, h);
       list.forEach(function (p, i) {
@@ -104,11 +107,17 @@
     function dot(x, y, s) { g.beginPath(); g.arc(x, y, s, 0, 7); g.fill(); }
     function line(a, b, c, d) { g.beginPath(); g.moveTo(a, b); g.lineTo(c, d); g.stroke(); }
   }
-  function frame(ms) { scenes.forEach(function (s) { s(ms / 1000 + 20); }); if (!still && !document.hidden) requestAnimationFrame(frame); }
+  function frame(ms) {
+    next = 0;
+    if (!ms || ms - last >= gap) { last = ms; scenes.forEach(function (s) { s(ms / 1000 + 20); }); } // 60 a second is enough on a 120 Hz screen
+    queue();
+  }
+  /** `next`: never two loops, however often the user leaves and comes back. */
+  function queue() { if (!next && !still && !document.hidden) next = requestAnimationFrame(frame); }
   function begin() {
     begun = true; size(); scenes = [].map.call(document.querySelectorAll('.scene'), setUp); frame(0);
   }
   window.Paywall.on('shown', begin);
   window.Paywall.on('resize', function () { if (begun) { size(); scenes = [].map.call(document.querySelectorAll('.scene'), setUp); if (still) frame(0); } });
-  document.addEventListener('visibilitychange', function () { if (!document.hidden && begun && !still) requestAnimationFrame(frame); });
+  document.addEventListener('visibilitychange', function () { if (begun) queue(); });
 })();

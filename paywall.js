@@ -395,7 +395,15 @@
       send({ type: 'ready', dark: light === null ? !!boot.dark : light < 0.5 });
       if (!native) onState(Object.assign({}, state, { shown: true }));
     }
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(ready);
+    /** The pictures the user sees first, ready to be drawn; those further down come when they come. */
+    function pictures() {
+      return Promise.all([].filter.call(document.images, function (i) {
+        return i.getClientRects().length && i.getBoundingClientRect().top < innerHeight;
+      }).map(function (i) {
+        return i.decode ? i.decode().catch(function () {}) : i.complete || new Promise(function (done) { i.onload = i.onerror = done; });
+      }));
+    }
+    Promise.all([document.fonts && document.fonts.ready, pictures()]).then(ready);
     setTimeout(ready, 600);
   });
 

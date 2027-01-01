@@ -17,6 +17,11 @@ Prices, trials and savings come from Google Play. The pictures use sample prices
 
 Raise `version` with each change.
 
+**Links for users name a fixed version.** `/main/` shows the newest files at once, which is right for testing. For real users write a
+version instead, such as `/v1/`: then a mistake pushed here reaches nobody until you change the link.
+
+**Pictures:** up to 1080 pixels wide is enough. The app makes a larger one smaller when it has more than 4 million pixels.
+
 ## Change this, get that
 
 ### Your colour

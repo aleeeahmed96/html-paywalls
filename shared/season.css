@@ -31,4 +31,5 @@
 .price-box { padding: 13px 12px; border-radius: 16px; border: 1px solid var(--card_line); background: var(--card); text-align: center; } .price-box .offer { font-size: 13px; font-weight: 600; } .price-box .offer s { font-size: 14px; } .price-box .offer b { font-size: 21px; }
 .price-box .ends { display: flex; justify-content: center; align-items: center; margin-bottom: 9px; font-size: 11px; font-weight: 700; color: var(--accent); } .price-box .timer { margin-inline-start: 10px; } .price-box .box { min-width: 30px; padding: 4px 5px; border-radius: 7px; background: var(--tile, rgba(255, 255, 255, .1)); font-size: 16px; font-weight: 800; color: var(--text); } .price-box .colon { margin: 4px 4px 0; }
 .sale-word { display: inline-block; font-style: italic; font-weight: 900; color: #ffd43b; }
+.weak .rays { animation: none; }
 @media (prefers-reduced-motion: reduce) { .tape div, .bulb, .swing, .swing-all, .rays, .float, .turning, .ringed i::after, .pop-in { animation: none; } }

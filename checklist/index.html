@@ -150,11 +150,14 @@
   if (Paywall.data.hero) {
     hero.appendChild(new Image()).src = Paywall.data.hero;
   } else {
-    var animation = lottie.loadAnimation({ container: hero, path: 'hero.json', autoplay: false, loop: true });
+    var animation = lottie.loadAnimation({ container: hero, path: 'hero.json', autoplay: false, loop: false }), ready = false, shown = false;
+    animation.setSubframe(false);
     var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     // Frame 90 has every badge in view: what someone sees who turned animations off.
-    animation.addEventListener('DOMLoaded', function () { if (still) animation.goToAndStop(90, true); });
-    Paywall.on('shown', function () { if (!still) animation.play(); });
+    animation.addEventListener('DOMLoaded', function () { ready = true; if (still) animation.goToAndStop(90, true); else if (shown) run(); });
+    Paywall.on('shown', function () { shown = true; if (!still && ready) run(); });
+    // Once, and again as far as frame 90; then it rests.
+    function run() { animation.playSegments([[0, animation.totalFrames], [0, 91]], true); }
   }
 </script>
 </body>
