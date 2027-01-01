@@ -472,7 +472,7 @@ They are part of a screen instead of opening over it. In app 102 the places are 
 - **A tap buys** the plan at once. The banner then always shows its price and terms. To open a paywall instead: `"actions": { "buy": "page:main" }`.
 - It shows only when Play has a price for its plan, and only to people who do not own it. After a close (`show_close`) it stays away until the app starts again.
 - `"display"` works as on a paywall: `3` skips three starts of the screen and shows on the fourth.
-- A floating timer also takes `"scale": 0.8`, `"position": "bottom_end"` and `"margin": 88` (space to the edge, in dp) next to `url`.
+- A floating timer also takes `"scale": 0.8`, `"position": "bottom_end"` and `"margin": 144` (space to the edge, in dp; leave it out and the app keeps the timer clear of its own buttons) next to `url`.
 - `timer_end` is `close` here: the banner goes away with its clock. `restart` and `stay` keep it. The clock starts again each time the app starts.
 - `cta_animation` can be `pulse` or `shimmer`. `tile`, `tile_text` and `tile_sep` colour the clock.
 
