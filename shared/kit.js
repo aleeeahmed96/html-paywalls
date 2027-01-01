@@ -110,9 +110,8 @@
   function terms(p) { return t(p.subscription ? 'terms' : 'terms_once'); }
   /** What the plan costs, in full: the trial or first price AND what follows. */
   function cost(p, trialKey) {
-    if (p.trialDays) return t(trialKey || 'trial_then', p.trialText, priced(p));
-    if (p.introPrice) return introLong(p) + t('then_clause', priced(p));
-    return priced(p);
+    var after = p.introPrice ? introLong(p) + t('then_clause', priced(p)) : priced(p);
+    return p.trialDays ? t(trialKey || 'trial_then', p.trialText, after) : after;
   }
   /** The saving in percent: Google's first price, else against the dearest other plan, else Remote Config's `discount_percent`. */
   function off(p) { return (p.introPrice ? p.introSave : p.save) || +opt('discount_percent', 0) || 0; }
@@ -148,7 +147,11 @@
     old: function (p) { return was(p); },
     now: function (p) { return p.introPrice || p.price; },
     per: function (p) { return p.introPrice ? (/^1\D/.test(p.introText) && P.t('slash_' + p.introUnit) || '/' + p.introText).replace('/', '/ ') : slash(p) ? slash(p).replace('/', '/ ') : t('ra_lifetime'); },
-    offer_terms: function (p) { return p.introPrice ? t('intro_terms', p.introPrice, p.introTotal || p.introText, priced(p)) : priced(p) + ' · ' + terms(p); },
+    /** Under the button that says FREE: how long, and what follows. "Cancel anytime" only when no other line of the page says it. */
+    offer_terms: function (p) {
+      if (p.introPrice && !p.trialDays) return t('intro_terms', p.introPrice, p.introTotal || p.introText, priced(p));
+      return cost(p) + (document.querySelector('[data-k="terms"],[data-k="recurring"]') ? '' : ' · ' + terms(p));
+    },
     unlock_off: function (p) { return P.t('cta_offer') || (off(p) ? t('seasonal_unlock_cta', off(p)) : t(p.trialDays ? 'cta_free' : 'cta')); },
     tape: function (p) { return off(p) ? t('off', off(p)) : t('premium'); },
     ra_per: function (p) { return p.subscription ? name(p) : t('ra_lifetime'); },
